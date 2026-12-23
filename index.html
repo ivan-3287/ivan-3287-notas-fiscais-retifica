@@ -117,7 +117,6 @@
   nav.bottom button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
   nav.bottom button.ativo{font-weight:700;color:var(--ink)}
   nav.bottom button.ativo svg{stroke-width:2.4}
-  .fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:25;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(29,27,24,.16)}
   .modal{position:fixed;inset:0;background:rgba(34,36,32,.4);display:none;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto;z-index:30;transition:opacity .18s var(--ease)}
   .modal .caixa{background:var(--surface);width:100%;max-width:560px;padding:24px;border-radius:12px;box-shadow:0 24px 60px rgba(34,36,32,.18)}
   .modal h3{font-size:var(--fs-lg);margin:0 0 12px}
@@ -150,6 +149,7 @@
   #install{width:100%;margin-top:14px}
   input[type=file].oculto{display:none}
   .upload-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:var(--fs-sm)}
+  .upload-item .nome-arquivo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .upload-item:last-child{border-bottom:none}
   .upload-item .ok{color:var(--ink);font-weight:700}
   .upload-item .falha{color:var(--red)}
@@ -238,11 +238,10 @@
     .sidebar .conta{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 12px 0;border-top:1px solid var(--line2);min-width:0}
     .sidebar .conta .avatar{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
     .sidebar .conta .dados{min-width:0}
-    .sidebar .conta b{display:block;font-size:11px;font-weight:500;color:var(--mut);white-space:normal;word-break:break-all;line-height:1.4}
+    .sidebar .conta b{display:block;font-size:11px;font-weight:500;color:var(--mut);white-space:normal;word-break:normal;overflow-wrap:break-word;line-height:1.4}
     .sidebar .conta span{display:block;font-size:var(--fs-xs);color:var(--mut)}
     .sidebar .conta .atualizado{display:block;font-size:var(--fs-xs);color:var(--faint)}
     nav.bottom{display:none}
-    .fab{display:none !important}
     main{max-width:1280px;padding:32px 40px 48px}
     #titulo-pagina{margin:0 0 16px}
   }
@@ -298,7 +297,7 @@
       <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
       <button data-aba="ajustes" onclick="mostrar('ajustes',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</button>
     </nav>
-    <div class="conta"><div class="avatar">AS</div><div class="dados"><b>asolucaofaturamento@gmail.com</b><span>Conta da empresa</span><span class="atualizado" id="atualizado-topbar"></span></div></div>
+    <div class="conta"><div class="avatar">AS</div><div class="dados"><b>asolucaofaturamento@<wbr>gmail.com</b><span>Conta da empresa</span><span class="atualizado" id="atualizado-topbar"></span></div></div>
   </aside>
   <main>
     <h1 id="titulo-pagina">Início</h1>
@@ -362,6 +361,7 @@
         <span class="contagem" id="contagem-notas"></span>
       </div>
       <div class="acoes acoes-notas">
+        <button class="btn" onclick="abrirNovaNota()">+ Nova nota</button>
         <button class="btn sec" id="btn-enviar-todas" onclick="enviarTodas()">Enviar todas as pendentes</button>
         <button class="btn sec" onclick="exportarCSV()">Exportar lista (CSV)</button>
       </div>
@@ -429,7 +429,6 @@
   <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
   <button data-aba="ajustes" onclick="mostrar('ajustes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</button>
 </nav>
-<button class="fab" id="fab" style="display:none" onclick="abrirNovaNota()" title="Cadastrar nota" aria-label="Cadastrar nota">+</button>
 <div id="modal" class="modal"><div class="caixa" id="modal-caixa"></div></div>
 <script>
 /* SHA-256 em JavaScript puro (a senha nunca sai do aparelho em texto claro:
@@ -496,8 +495,18 @@ var DADOS_FALLBACK={
  '338':{valor:27770.00,data:'22/12/2026'},'4929':{valor:1300.00,data:'02/12/2026'},
  '4933':{valor:10842.01,data:'15/12/2026'},'4935':{valor:10790.10,data:'16/12/2026'},
  '4941':{valor:3342.71,data:'22/12/2026'}};
+/* Converte valor em qualquer formato brasileiro ("3.342,71", "3342,71",
+   "3342.71" ou número) para número. Sem isso, "3.342,71" virava NaN e a
+   nota somava 0 no total pendente. */
+function parseValorBR(v){
+  if(v===''||v==null) return null;
+  var s=String(v).replace(/[^\d.,-]/g,'').trim();
+  if(s.indexOf(',')>=0) s=s.replace(/\./g,'').replace(',','.');
+  var n=Number(s);
+  return isNaN(n)?null:n;
+}
 function valorNota(n){
-  if(n.valor!==''&&n.valor!=null) return Number(String(n.valor).replace(/[^\d.,-]/g,'').replace(',','.'));
+  if(n.valor!==''&&n.valor!=null){ var p=parseValorBR(n.valor); if(p!=null) return p; }
   var f=DADOS_FALLBACK[String(n.numero)]; return f?f.valor:null;
 }
 function emissaoNota(n){
@@ -545,7 +554,6 @@ function mostrarTela(id){
   ['tela-bloqueio','tela-primeiro-acesso','tela-login','app'].forEach(function(t){
     document.getElementById(t).style.display = t===id ? (t==='app'?'block':'flex') : 'none';
   });
-  document.getElementById('fab').style.display = id==='app' ? 'flex' : 'none';
 }
 function boot(){
   /* Acesso com senha SÓ quando a API confirma que a conhece (v3 implantada).
@@ -704,7 +712,7 @@ function renderNotas(){
   if(cont) cont.textContent=arr.length+(arr.length===1?' nota':' notas');
   if(!arr.length){
     var vazio=ABA_NOTAS==='pendentes'
-      ?'<div class="vazio">Nenhuma nota pendente aqui.<br>Use o botão + para cadastrar uma nota manualmente ou faça upload de um PDF na tela Início.<br><button class="btn" onclick="abrirNovaNota()">Cadastrar nota</button></div>'
+      ?'<div class="vazio">Nenhuma nota pendente aqui.<br>Use o botão “+ Nova nota” acima ou faça upload de um PDF na tela Início.<br><button class="btn" onclick="abrirNovaNota()">Cadastrar nota</button></div>'
       :'<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" style="width:44px;height:44px;margin:0 auto 10px;display:block"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.<br><button class="btn" onclick="trocarTabNotas(\'pendentes\')">Ver notas a enviar</button></div>';
     el.innerHTML=vazio; return;
   }
@@ -716,7 +724,7 @@ function renderNotas(){
       ?'<button class="icon-btn" data-tip="Reenviar nota" aria-label="Reenviar nota" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',true)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>'
       :'<button class="icon-btn" data-tip="Enviar nota" aria-label="Enviar nota" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',false)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>';
     var olho='<button class="icon-btn" data-tip="Visualizar nota" aria-label="Visualizar nota" onclick="event.stopPropagation();detalhe(\''+n.numero+'\')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>';
-    html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':'')+'"><span class="dot"></span>'+esc(n.status)+'</span></td><td class="valor-col">'+(v!=null?'R$ '+esc(fmtValor(v)):'')+'</td><td>'+esc(em)+'</td><td class="acoes-cell">'+olho+icone+'</td></tr>';
+    html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':' pendente')+'"><span class="dot"></span>'+esc(n.status)+'</span></td><td class="valor-col">'+(v!=null?'R$ '+esc(fmtValor(v)):'')+'</td><td>'+esc(em)+'</td><td class="acoes-cell">'+olho+icone+'</td></tr>';
   });
   el.innerHTML=html+'</table>';
 }
@@ -742,8 +750,8 @@ function renderInicio(){
 }
 function fmtValor(v){
   if(v===''||v==null) return '—';
-  var n=Number(String(v).replace(/[^\d.,-]/g,'').replace(',','.'));
-  if(isNaN(n)) return String(v);
+  var n=parseValorBR(v);
+  if(n==null) return String(v);
   var p=n.toFixed(2).split('.');
   return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1];
 }
@@ -785,7 +793,7 @@ function renderDetalheNota(n,editando){
       '<div class="info"><span class="rotulo">CNPJ / CPF</span><span class="valor">'+esc(n.cnpj||'—')+'</span></div>'+
       '<div class="info"><span class="rotulo">Data de emissão</span><span class="valor">'+esc(emissaoNota(n)||'—')+'</span></div>'+
       '<div class="info"><span class="rotulo">Valor da nota</span><span class="valor">'+(valorNota(n)!=null?'R$ '+esc(fmtValor(valorNota(n))):'—')+'</span></div>'+
-      '<div class="info"><span class="rotulo">Status</span><span class="valor"><span class="etiqueta'+(enviada?' enviada':'')+'"><span class="dot"></span>'+esc(n.status)+'</span></span></div>'+
+      '<div class="info"><span class="rotulo">Status</span><span class="valor"><span class="etiqueta'+(enviada?' enviada':' pendente')+'"><span class="dot"></span>'+esc(n.status)+'</span></span></div>'+
       '<div class="info"><span class="rotulo">Documento fiscal</span><span class="valor">'+esc(n.arquivo||'—')+'</span></div>'+
       (n.emailEnviado?'<div class="info"><span class="rotulo">E-mail enviado</span><span class="valor">'+esc(n.emailEnviado)+'</span></div>':'')+
       (n.dataEnvio?'<div class="info"><span class="rotulo">Data de envio</span><span class="valor">'+esc(n.dataEnvio)+'</span></div>':'')+
@@ -821,7 +829,7 @@ function salvarNota(numero){
     msg('Erro: '+e.message,true);
   });
 }
-function mostrarModal(){mostrarModal();document.body.classList.add('modal-aberto');}
+function mostrarModal(){document.getElementById('modal').style.display='flex';document.body.classList.add('modal-aberto');}
 function fechar(){document.getElementById('modal').style.display='none';document.body.classList.remove('modal-aberto');}
 function verPdf(numero){
   msg('Abrindo PDF…');
@@ -949,7 +957,7 @@ function uploadMultiplo(){
   var arquivos=Array.prototype.slice.call(input.files||[]);
   if(!arquivos.length) return;
   var lista=document.getElementById('lista-upload');
-  lista.innerHTML=arquivos.map(function(f,i){ return '<div class="upload-item" id="up-'+i+'"><span>'+esc(f.name)+'</span><span class="st">Enviando…</span></div>'; }).join('');
+  lista.innerHTML=arquivos.map(function(f,i){ return '<div class="upload-item" id="up-'+i+'"><span class="nome-arquivo" title="'+esc(f.name)+'">'+esc(f.name)+'</span><span class="st">Enviando…</span></div>'; }).join('');
   var i=0;
   function prox(){
     if(i>=arquivos.length){ input.value=''; carregar(); return; }
@@ -1131,7 +1139,7 @@ function renderVerificacao(v){
   if(v.novas && v.novas.length){
     html+='<h3>PDFs novos, ainda não registrados</h3><ul class="lista-simples">'+v.novas.map(function(n){
       return '<li>Nota '+esc(n.numero)+' — '+esc(n.cliente)+' ('+esc(n.tipo)+')<br><span class="c">'+esc(n.arquivo)+'</span></li>';
-    }).join('')+'</ul><p class="obs">Para registrar, faça o upload pelo nome certo na tela Início ou cadastre a nota com o botão +.</p>';
+    }).join('')+'</ul><p class="obs">Para registrar, faça o upload pelo nome certo na tela Início ou cadastre a nota com o botão “+ Nova nota”.</p>';
   }
   if(v.naoIdentificadas && v.naoIdentificadas.length){
     html+='<h3>Não identificados</h3><ul class="lista-simples">'+v.naoIdentificadas.map(function(n){
