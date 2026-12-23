@@ -1,5 +1,5 @@
 /* Notas Fiscais - Retifica | Service Worker (app shell offline, dados sempre da rede) */
-var CACHE = 'nf-retifica-v3';
+var CACHE = 'nf-retifica-v4';
 var SHELL = ['/', '/index.html', '/manifest.json', '/icons/icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));

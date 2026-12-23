@@ -30,7 +30,7 @@
   h2{font-size:var(--fs-lg);margin:16px 0 10px;letter-spacing:-.01em}
   h3{font-size:var(--fs-base);margin:18px 0 8px}
   p.obs{color:var(--mut);font-size:var(--fs-sm);margin:6px 0 14px}
-  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;padding:12px 20px;font-size:var(--fs-base);font-weight:600;cursor:pointer;min-height:48px}
+  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:12px;padding:12px 20px;font-size:var(--fs-base);font-weight:600;cursor:pointer;min-height:48px}
   .btn.sec{background:#fff;color:var(--ink);border-color:#dcdcdc}
   .btn.peq{padding:8px 14px;font-size:var(--fs-sm);min-height:40px;white-space:nowrap;border-radius:999px}
   .btn:disabled{opacity:.4}
@@ -175,8 +175,7 @@
   <div class="caixa">
     <div class="marca">NF</div>
     <h1>Proteção por senha</h1>
-    <p>A proteção por senha ainda não foi ativada neste aplicativo. Ela depende da versão 3 do sistema, que precisa ser implantada no Apps Script (Implantar &gt; Gerenciar implantações &gt; Nova versão). Enquanto isso, os dados ficam bloqueados por segurança — nada aparece sem a senha.</p>
-    <p>Depois da implantação, volte aqui para definir a senha no primeiro acesso.</p>
+    <p>Não foi possível confirmar o estado da proteção por senha. Nada foi bloqueado — toque em Tentar novamente para verificar de novo.</p>
     <button class="btn sec" onclick="boot()">Tentar novamente</button>
   </div>
 </div>
@@ -267,7 +266,7 @@
       <div class="toolbar">
         <input id="busca-cli" type="search" placeholder="Buscar cliente…" oninput="renderClientes()">
       </div>
-      <p><button class="btn" onclick="abrirCliente()">+ Novo cliente</button></p>
+      <p style="margin:6px 0 0"><button class="btn" onclick="abrirCliente()">+ Novo cliente</button></p>
       <div id="lista-cli" style="margin-top:12px"></div>
     </section>
 
@@ -297,7 +296,12 @@
         <div id="lista-historico"></div>
       </div>
 
-      <div class="secao-ajuste">
+      <div class="secao-ajuste" id="aviso-senha-v2">
+        <h3>Senha de acesso</h3>
+        <p>A proteção por senha ainda não está ativa. Ela depende da versão 3 do sistema, que precisa ser implantada no Apps Script. Enquanto isso, o acesso continua aberto, sem senha — nada fica bloqueado.</p>
+      </div>
+
+      <div class="secao-ajuste" id="secao-senha" style="display:none">
         <h3>Senha de acesso</h3>
         <p>Troque a senha que protege o aplicativo. A senha atual é pedida para confirmar.</p>
         <div class="campo"><label>Senha atual</label><input id="senha-atual" type="password" autocomplete="current-password"></div>
@@ -306,7 +310,7 @@
         <div class="acoes"><button class="btn" onclick="alterarSenha()">Salvar nova senha</button></div>
       </div>
 
-      <div class="secao-ajuste">
+      <div class="secao-ajuste" id="secao-sessao" style="display:none">
         <h3>Sessão</h3>
         <p>A senha vale só enquanto o aplicativo estiver aberto. Ao sair, ela é pedida de novo na próxima abertura.</p>
         <div class="acoes"><button class="btn sec" onclick="sair()">Sair do aplicativo</button></div>
@@ -375,6 +379,7 @@ function sha256(ascii){
 function sha256hex(s){ return sha256(unescape(encodeURIComponent(s))); }
 
 var DADOS=null, deferredPrompt=null, AUTH=sessionStorage.getItem('nf-auth')||null;
+var SENHA_DISPONIVEL=false; /* true só quando a API confirma hasSenha (v3 implantada) */
 var ABA='inicio', ABA_NOTAS='pendentes', NOTA_EDITANDO=null, CLIENTE_MODO=null;
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; var b=document.getElementById('install'); if(b) b.style.display='block'; });
@@ -409,17 +414,23 @@ function mostrarTela(id){
   document.getElementById('fab').style.display = id==='app' ? 'flex' : 'none';
 }
 function boot(){
-  mostrarTela('tela-login');
-  if(!navigator.onLine){ var e0=document.getElementById('erro-login'); e0.style.display='block'; e0.textContent='Sem internet. Verifique a conexão e toque em Entrar de novo.'; return; }
+  /* Acesso com senha SÓ quando a API confirma que a conhece (v3 implantada).
+     Se a v3 ainda não foi implantada ("API desconhecida"), se a rede falhar ou
+     se a resposta for qualquer outra coisa, o acesso continua ABERTO, sem
+     senha — o aplicativo nunca fica bloqueado por causa da senha. A senha só
+     passa a valer depois que a v3 for implantada e o Ivan definir a senha
+     no primeiro acesso. Sem internet não há dados para mostrar mesmo:
+     o carregar() mostra o erro com "Tentar novamente". */
   apiGet('api=hasSenha').then(function(r){
-    if(r && r.hasSenha===false){ mostrarTela('tela-primeiro-acesso'); }
+    if(r && r.hasSenha===false){ SENHA_DISPONIVEL=true; mostrarTela('tela-primeiro-acesso'); }
     else if(r && r.hasSenha===true){
+      SENHA_DISPONIVEL=true;
       if(AUTH){ entrarApp(); } else { mostrarTela('tela-login'); }
-    } else { mostrarTela('tela-bloqueio'); }
+    } else {
+      entrarApp();
+    }
   }).catch(function(e){
-    if(e.message==='RESPOSTA_NAO_JSON'){ mostrarTela('tela-bloqueio'); }
-    else if(!navigator.onLine){ var e1=document.getElementById('erro-login'); e1.style.display='block'; e1.textContent='Sem internet. Verifique a conexão e toque em Entrar de novo.'; }
-    else { mostrarTela('tela-bloqueio'); }
+    entrarApp();
   });
 }
 function definirSenha(){
@@ -535,7 +546,7 @@ function renderNotas(){
   if(!arr.length){
     var vazio=ABA_NOTAS==='pendentes'
       ?'<div class="vazio">Nenhuma nota pendente aqui.<br>Use o botão + para cadastrar uma nota manualmente ou faça upload de um PDF na tela Início.<br><button class="btn" onclick="abrirNovaNota()">Cadastrar nota</button></div>'
-      :'<div class="vazio">Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.</div>';
+      :'<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" style="width:44px;height:44px;margin:0 auto 10px;display:block"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.<br><button class="btn" onclick="trocarTabNotas(\'pendentes\')">Ver notas a enviar</button></div>';
     el.innerHTML=vazio; return;
   }
   var html='<table><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th>Valor</th><th>Data</th><th>Ações</th></tr>';
@@ -895,6 +906,11 @@ function excluirCliente(row,nome){
 /* ---------- Ajustes ---------- */
 function renderAjustes(){
   if(!DADOS) return;
+  /* Seções de senha só aparecem quando a v3 confirmou que a senha existe.
+     Sem a v3, fica o aviso de que o acesso continua aberto. */
+  document.getElementById('secao-senha').style.display=SENHA_DISPONIVEL?'':'none';
+  document.getElementById('secao-sessao').style.display=SENHA_DISPONIVEL?'':'none';
+  document.getElementById('aviso-senha-v2').style.display=SENHA_DISPONIVEL?'none':'';
   var tpl=DADOS.emailTemplate||{};
   document.getElementById('tpl-assunto').value=tpl.assunto||'';
   document.getElementById('tpl-corpo').value=tpl.corpo||'';
