@@ -248,6 +248,97 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
   }
+
+  /* Refinamento visual: hierarquia, ritmo e adaptações responsivas. */
+  main{min-width:0;padding-top:24px;padding-bottom:88px}
+  #titulo-pagina{margin:0 0 20px;line-height:1.25}
+  h2,h3{font-size:16px}
+  .metricas{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
+  .metrica{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding-right:16px}
+  .metrica+.metrica{padding-left:16px}
+  .metrica span{min-height:2.7em;line-height:1.35}
+  .metrica b{font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+  #c-valor{font-size:clamp(19px,2vw,28px);letter-spacing:-.04em}
+  .grid-inicio{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px}
+  .upload-area{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+  .upload-area h2{margin-bottom:8px}
+  .rowline .chip{border:0;padding:0;background:none;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+  .rowline .quem b{overflow-wrap:anywhere}
+  .rowline .valor{font-variant-numeric:tabular-nums}
+  .btn,.btn.peq{height:40px;min-height:40px;border-radius:8px}
+  .toolbar input,.toolbar select{min-width:0}
+  .toolbar-notas{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+  .toolbar-notas input,.toolbar-notas select{width:100%}
+  .toolbar.filtros-2{gap:12px}
+  .abas button.ativo,.n{font-weight:600}
+  .acoes-notas{align-items:center}
+  .acoes-notas .btn.sec{background:transparent;border-color:transparent;color:var(--ink2)}
+  .acoes-notas .btn.sec:hover{background:var(--soft);border-color:var(--line)}
+  nav.bottom button svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  nav.bottom button.ativo{font-weight:600;color:#72583C}
+  .modal h3{font-size:16px}
+  .modal-head{align-items:center;margin-bottom:12px}
+  .modal-head h3{font-size:18px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+  .modal-head .icon-btn{width:40px;height:40px}
+  .info .valor{overflow-wrap:anywhere}
+  .campo input,.campo textarea,.campo select{min-width:0;color:var(--ink)}
+  .campo input:not([type=file]),.campo select{height:40px;min-height:40px;padding:0 12px}
+  .previa{border-radius:8px;padding:0 16px;background:var(--surface)}
+  .previa .rotulo{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;margin-top:12px;margin-bottom:4px}
+  .previa .valor{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+  .previa .valor:last-child{border-bottom:0}
+  .secao-ajuste{padding:20px}
+  .secao-ajuste h3{font-size:16px}
+  .tela-acesso .marca{font-size:20px}
+  @media (max-width:768px){
+    main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+    .metricas{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+    #c-valor{font-size:clamp(18px,5.5vw,24px)}
+    .grid-inicio{grid-template-columns:minmax(0,1fr);gap:24px}
+    .side-stack{gap:24px}
+    .rowline{gap:8px}
+    .btn,.btn.peq{height:44px;min-height:44px}
+    .icon-btn,.modal-head .icon-btn{width:44px;height:44px}
+    .toolbar{flex-direction:row;flex-wrap:wrap;align-items:center}
+    .toolbar input,.toolbar select{width:auto;min-width:0;min-height:44px}
+    .toolbar-notas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .toolbar-notas input,.toolbar-notas select{width:100%}
+    .toolbar-notas #busca-notas,.toolbar-notas #ordem-notas{grid-column:1/-1}
+    .toolbar.filtros-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .filtro-data{flex-direction:column;align-items:stretch;gap:4px;min-width:0;width:100%}
+    .filtro-data input{width:100%;min-width:0;padding:0 8px}
+    .contagem{margin-left:0;justify-self:end}
+    .acoes{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .acoes .btn{flex:1 1 auto;min-width:0;width:auto;white-space:normal;text-align:center}
+    .acoes-notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .acoes-notas .btn:first-child{grid-column:1/-1}
+    .acoes-notas .btn.sec{width:100%;padding:0 6px;border-color:var(--line)}
+    #lista-notas tr.linha{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"cliente cliente cliente acoes" "tipo numero emissao acoes" "status status valor valor";padding:14px 0;column-gap:6px;row-gap:4px;align-items:center}
+    #lista-notas td:nth-child(1){font-size:12px;color:var(--mut);font-weight:400;white-space:nowrap}
+    #lista-notas td:nth-child(1)::before{content:"nº "}
+    #lista-notas td:nth-child(2){color:var(--ink);font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+    #lista-notas td:nth-child(3){font-size:12px;color:var(--mut);padding-left:0;white-space:nowrap}
+    #lista-notas td:nth-child(6){text-align:left;min-width:0;overflow-wrap:anywhere}
+    #lista-notas td:nth-child(6):not(:empty)::before{content:"· "}
+    #lista-notas .etiqueta{background:none;padding:0;color:var(--mut)}
+    #lista-cli tr.linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+    #lista-cli td:nth-child(1),#lista-cli td:nth-child(2),#lista-cli td:nth-child(4){min-width:0;overflow-wrap:anywhere}
+    .campo input:not([type=file]),.campo select{height:44px;min-height:44px}
+    .modal-head{top:-20px;padding:12px 0;margin-top:-8px}
+    .modal table{display:block;max-width:100%;overflow-x:auto}
+    .modal table td{overflow-wrap:anywhere}
+    .secao-ajuste{padding:16px}
+  }
+  @media (min-width:769px) and (max-width:1023px){
+    .toolbar-notas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #lista-notas,#lista-cli{overflow-x:auto}
+    #lista-notas table{min-width:760px}
+  }
+  @media (min-width:1024px){
+    main{padding:32px 40px 48px}
+    #lista-notas,#lista-cli{overflow-x:auto}
+  }
+
 </style>
 </head>
 <body>
@@ -315,13 +406,13 @@
         <div>
           <h2>Notas pendentes</h2>
           <div id="proximas"></div>
-          <h2 style="margin-top:32px">Upload de PDF</h2>
+          <div class="upload-area"><h2>Upload de PDF</h2>
           <p class="obs">Salve o arquivo como “número - cliente - tipo.pdf” (ex.: 335 - TGL - NFS-e.pdf). Dá para escolher vários PDFs de uma vez.</p>
           <input type="file" id="pdf" accept="application/pdf" multiple class="oculto" onchange="uploadMultiplo()">
           <button class="btn" onclick="document.getElementById('pdf').click()">Escolher PDF</button>
           <div id="lista-upload" style="margin-top:10px"></div>
           <button id="install" class="btn sec" style="display:none" onclick="instalar()">Instalar aplicativo</button>
-          <p class="obs">O envio é controlado pela planilha: uma nota já enviada só é mandada de novo pelo botão Reenviar.</p>
+          <p class="obs">O envio é controlado pela planilha: uma nota já enviada só é mandada de novo pelo botão Reenviar.</p></div>
         </div>
         <div class="side-stack">
           <div>
@@ -341,7 +432,7 @@
         <button id="tab-pend" class="ativo" onclick="trocarTabNotas('pendentes')">A Enviar</button>
         <button id="tab-env" onclick="trocarTabNotas('enviadas')">Enviadas</button>
       </div>
-      <div class="toolbar">
+      <div class="toolbar toolbar-notas">
         <input id="busca-notas" type="search" placeholder="Buscar por número da nota ou cliente…" oninput="renderNotas()">
         <select id="filtro-cli-notas" onchange="renderNotas()"><option value="">Todos os clientes</option></select>
         <select id="filtro-tipo-notas" onchange="renderNotas()">
@@ -716,7 +807,7 @@ function renderNotas(){
       :'<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" style="width:44px;height:44px;margin:0 auto 10px;display:block"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.<br><button class="btn" onclick="trocarTabNotas(\'pendentes\')">Ver notas a enviar</button></div>';
     el.innerHTML=vazio; return;
   }
-  var html='<table><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th class="valor-col">Valor</th><th>Emissão</th><th></th></tr>';
+  var html='<table><thead><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th class="valor-col">Valor</th><th>Emissão</th><th></th></tr></thead><tbody>';
   arr.forEach(function(n){
     var enviada=n.status==='Enviada';
     var v=valorNota(n), em=emissaoNota(n);
@@ -726,7 +817,7 @@ function renderNotas(){
     var olho='<button class="icon-btn" data-tip="Visualizar nota" aria-label="Visualizar nota" onclick="event.stopPropagation();detalhe(\''+n.numero+'\')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>';
     html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':' pendente')+'"><span class="dot"></span>'+esc(n.status)+'</span></td><td class="valor-col">'+(v!=null?'R$ '+esc(fmtValor(v)):'')+'</td><td>'+esc(em)+'</td><td class="acoes-cell">'+olho+icone+'</td></tr>';
   });
-  el.innerHTML=html+'</table>';
+  el.innerHTML=html+'</tbody></table>';
 }
 function renderInicio(){
   if(!DADOS) return;
@@ -803,7 +894,6 @@ function renderDetalheNota(n,editando){
       (enviada
         ?'<button class="btn" onclick="previarEnvio(\''+n.numero+'\',true)">Reenviar esta nota</button>'
         :'<button class="btn" onclick="previarEnvio(\''+n.numero+'\',false)">Enviar por e-mail</button>')+
-      '<button class="btn sec" onclick="fechar()">Fechar</button>'+
       '</div>';
   } else {
     var opts=DADOS.clientes.map(function(c){ return '<option'+(c.nome===n.cliente?' selected':'')+'>'+esc(c.nome)+'</option>'; }).join('');
@@ -1047,11 +1137,11 @@ function renderClientes(){
     el.innerHTML='<div class="vazio">Nenhum cliente encontrado.<br><button class="btn" onclick="abrirCliente()">Cadastrar cliente</button></div>';
     return;
   }
-  var html='<table><tr><th>Cliente</th><th>CNPJ / CPF</th><th>E-mail</th><th>Telefone</th><th></th></tr>';
+  var html='<table><thead><tr><th>Cliente</th><th>CNPJ / CPF</th><th>E-mail</th><th>Telefone</th><th></th></tr></thead><tbody>';
   lista.forEach(function(c){
     html+='<tr class="linha" onclick="abrirCliente('+c.row+')"><td class="n nome-2linhas">'+esc(c.nome)+'</td><td>'+esc(c.cnpj||'—')+'</td><td>'+(c.email?esc(c.email):'<span class="c">Não cadastrado</span>')+'</td><td>'+esc(c.telefone||'—')+'</td><td class="acoes-cell"><button class="icon-btn" data-tip="Editar cliente" aria-label="Editar cliente" onclick="event.stopPropagation();abrirCliente('+c.row+')"><svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button><button class="icon-btn perigo" data-tip="Excluir cliente" aria-label="Excluir cliente" onclick="event.stopPropagation();excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>';
   });
-  el.innerHTML=html+'</table>';
+  el.innerHTML=html+'</tbody></table>';
 }
 function abrirCliente(row){
   var c=null;
@@ -1072,7 +1162,7 @@ function renderClienteModal(c,editando){
       '<div class="info"><span class="rotulo">E-mail</span><span class="valor">'+(c.email?esc(c.email):'<span class="mut">Não cadastrado</span>')+'</span></div>'+
       '<div class="info"><span class="rotulo">Telefone</span><span class="valor">'+esc(c.telefone||'—')+'</span></div>'+
       (c.obs?'<div class="info"><span class="rotulo">Observações</span><span class="valor">'+esc(c.obs)+'</span></div>':'')+
-      '<div class="acoes"><button class="btn sec" onclick="fechar()">Fechar</button></div>';
+      '';
   } else {
     var titulo=c?('Editar cliente — '+c.nome):'Novo cliente';
     corpo='<div class="modal-head"><h3>'+esc(titulo)+'</h3><div class="head-acoes">'+
