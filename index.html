@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Notas Fiscais - Retifica</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#111;--mut:#666;--line:#e5e5e5}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink);font-size:15px}
+  header.top{border-bottom:1px solid var(--ink);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline}
+  header.top h1{font-size:19px}
+  header.top span{font-size:12px;color:var(--mut)}
+  .layout{display:flex}
+  aside.side{display:none}
+  main{flex:1;max-width:960px;margin:0 auto;padding:16px 16px 96px;width:100%}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .card{border:1px solid var(--ink);padding:14px;text-align:center}
+  .card b{display:block;font-size:28px;margin-top:4px}
+  .card span{font-size:12px;color:var(--mut)}
+  h2{font-size:17px;margin:16px 0 10px}
+  p.obs{color:var(--mut);font-size:13px;margin:6px 0 14px}
+  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px}
+  .btn.sec{background:#fff;color:var(--ink)}
+  .btn.peq{padding:8px 12px;font-size:13px;min-height:40px;white-space:nowrap}
+  .btn:disabled{opacity:.4}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid var(--ink);padding:11px;font-size:15px;font-family:inherit}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .linha{cursor:pointer}
+  .linha:hover{background:#f7f7f7}
+  .etiqueta{font-size:12px;border:1px solid var(--ink);padding:2px 8px;white-space:nowrap}
+  .etiqueta.enviada{background:var(--ink);color:#fff}
+  .vazio{color:#777;padding:28px 0;text-align:center}
+  .n{font-weight:700}
+  .c{color:var(--mut);font-size:13px}
+  #msg{padding:12px;border:1px solid var(--ink);margin-bottom:14px;display:none}
+  #msg.erro{border-color:#b00;color:#b00}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ink);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  nav.bottom button{flex:1;background:#fff;border:none;padding:9px 2px 8px;font-size:11px;cursor:pointer;color:var(--ink);min-height:56px}
+  nav.bottom button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+  nav.bottom button.ativo{font-weight:700}
+  nav.bottom button.ativo svg{stroke-width:2.4}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto;z-index:30}
+  .modal .caixa{background:#fff;width:100%;max-width:560px;padding:20px}
+  .modal h3{font-size:18px;margin-bottom:12px}
+  .modal dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
+  .modal dt{color:var(--mut)}
+  .modal table{font-size:13px;margin:8px 0 14px}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .campo{margin-bottom:12px}
+  .campo label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+  .campo input,.campo textarea{width:100%;border:1px solid var(--ink);padding:11px;font-size:15px;font-family:inherit}
+  #install{width:100%;margin-top:14px}
+  @media (max-width:768px){
+    .cards{grid-template-columns:repeat(3,1fr);gap:8px}
+    .card{padding:10px 4px}
+    .card b{font-size:24px}
+    table .col-tipo,table .col-data{display:none}
+    .modal{align-items:stretch;padding:0}
+    .modal .caixa{max-width:none;min-height:100%}
+  }
+  @media (min-width:1024px){
+    header.top{display:none}
+    aside.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:230px;border-right:1px solid var(--ink);padding:20px 0;background:#fff;z-index:10}
+    aside.side .logo{padding:0 20px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+    aside.side .logo b{display:block;font-size:18px}
+    aside.side .logo span{font-size:12px;color:var(--mut)}
+    aside.side button{display:flex;align-items:center;gap:12px;background:#fff;border:none;border-left:3px solid transparent;padding:13px 20px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left;width:100%}
+    aside.side button svg{width:20px;height:20px;flex:none}
+    aside.side button.ativo{font-weight:700;border-left-color:var(--ink);background:#f7f7f7}
+    nav.bottom{display:none}
+    .layout{margin-left:230px}
+    main{padding:24px 28px 40px}
+  }
+</style>
+</head>
+<body>
+<header class="top"><h1>Notas Fiscais</h1><span>Retifica A Solução</span></header>
+<div class="layout">
+  <aside class="side">
+    <div class="logo"><b>Notas Fiscais</b><span>Retifica A Solução</span></div>
+    <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
+    <button data-aba="enviar" onclick="mostrar('enviar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>A Enviar</button>
+    <button data-aba="enviadas" onclick="mostrar('enviadas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>Enviadas</button>
+    <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
+  </aside>
+  <main>
+    <div id="msg"></div>
+    <section id="aba-inicio">
+      <div class="cards">
+        <div class="card"><span>A enviar</span><b id="c-pend">–</b></div>
+        <div class="card"><span>Enviadas</span><b id="c-env">–</b></div>
+        <div class="card"><span>Clientes</span><b id="c-cli">–</b></div>
+      </div>
+      <h2>Upload manual de PDF</h2>
+      <p class="obs">Salve o arquivo como “número - cliente - tipo.pdf” (ex.: 335 - TGL - NFS-e.pdf).</p>
+      <input type="file" id="pdf" accept="application/pdf">
+      <button class="btn" onclick="upload()">Enviar PDF para a pasta A Enviar</button>
+      <button id="install" class="btn sec" style="display:none" onclick="instalar()">Instalar aplicativo</button>
+      <p class="obs">O envio é controlado pela planilha: uma nota já enviada só é mandada de novo pelo botão Reenviar.</p>
+    </section>
+    <section id="aba-enviar" style="display:none">
+      <h2>A Enviar</h2>
+      <div class="toolbar">
+        <input id="busca-pend" type="search" placeholder="Buscar por número ou cliente…" oninput="renderListas()">
+        <select id="filtro-cli-pend" onchange="renderListas()"><option value="">Todos os clientes</option></select>
+      </div>
+      <div id="lista-pend"></div>
+    </section>
+    <section id="aba-enviadas" style="display:none">
+      <h2>Enviadas</h2>
+      <div class="toolbar">
+        <input id="busca-env" type="search" placeholder="Buscar por número ou cliente…" oninput="renderListas()">
+        <select id="filtro-cli-env" onchange="renderListas()"><option value="">Todos os clientes</option></select>
+      </div>
+      <div id="lista-env"></div>
+    </section>
+    <section id="aba-clientes" style="display:none">
+      <h2>Clientes</h2>
+      <p><button class="btn" onclick="abrirCliente()">+ Novo cliente</button></p>
+      <div id="lista-cli" style="margin-top:12px"></div>
+    </section>
+  </main>
+</div>
+<nav class="bottom">
+  <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
+  <button data-aba="enviar" onclick="mostrar('enviar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>A Enviar</button>
+  <button data-aba="enviadas" onclick="mostrar('enviadas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>Enviadas</button>
+  <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
+</nav>
+<div id="modal" class="modal"><div class="caixa" id="modal-caixa"></div></div>
+<div id="modal-cliente" class="modal"><div class="caixa">
+  <h3 id="titulo-cliente">Novo cliente</h3>
+  <input type="hidden" id="cli-row">
+  <div class="campo"><label>Nome *</label><input id="cli-nome" type="text"></div>
+  <div class="campo"><label>CNPJ / CPF</label><input id="cli-cnpj" type="text"></div>
+  <div class="campo"><label>E-mail</label><input id="cli-email" type="email" placeholder="cliente@empresa.com"></div>
+  <div class="campo"><label>Telefone</label><input id="cli-tel" type="text"></div>
+  <div class="campo"><label>Observações</label><textarea id="cli-obs" rows="2"></textarea></div>
+  <div class="acoes"><button class="btn" onclick="salvarCliente()">Salvar cliente</button><button class="btn sec" onclick="fecharCliente()">Cancelar</button></div>
+</div></div>
+<script>
+var DADOS=null, deferredPrompt=null;
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; document.getElementById('install').style.display='block'; });
+function instalar(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; document.getElementById('install').style.display='none'; } }
+function apiGet(q){ return fetch('/api/data?'+q).then(function(r){ return r.json(); }).then(function(j){ if(j.data) return j.data; if(j.ok===false) throw new Error(j.error||'Erro ao carregar'); return j; }); }
+function apiPost(body){ return fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }).then(function(j){ if(j.ok===false) throw new Error(j.error||'Erro'); return j.result||j; }); }
+function carregar(){
+  apiGet('api=getData').then(function(d){
+    DADOS=d;
+    document.getElementById('c-pend').textContent=d.counts.pendentes;
+    document.getElementById('c-env').textContent=d.counts.enviadas;
+    document.getElementById('c-cli').textContent=d.counts.clientes;
+    var opts='<option value="">Todos os clientes</option>'+d.clientes.map(function(c){ return '<option>'+esc(c.nome)+'</option>'; }).join('');
+    document.getElementById('filtro-cli-pend').innerHTML=opts;
+    document.getElementById('filtro-cli-env').innerHTML=opts;
+    renderListas(); renderClientes();
+  }).catch(erro);
+}
+function filtrar(arr,busca,cli){
+  busca=(busca||'').toLowerCase();
+  return arr.filter(function(n){
+    if(cli && n.cliente!==cli) return false;
+    if(busca && (n.numero+' '+n.cliente).toLowerCase().indexOf(busca)<0) return false;
+    return true;
+  });
+}
+function renderListas(){
+  if(!DADOS) return;
+  tabela('lista-pend',filtrar(DADOS.pendentes,document.getElementById('busca-pend').value,document.getElementById('filtro-cli-pend').value),'Nenhuma nota pendente.',false);
+  tabela('lista-env',filtrar(DADOS.enviadas,document.getElementById('busca-env').value,document.getElementById('filtro-cli-env').value),'Nenhuma nota enviada ainda.',true);
+}
+function tabela(id,arr,vazio,enviadas){
+  if(!arr.length){ document.getElementById(id).innerHTML='<div class="vazio">'+vazio+'</div>'; return; }
+  var html='<table><tr><th>Número</th><th>Cliente</th><th class="col-tipo">Tipo</th><th>Status</th><th class="col-data">Data</th><th>Ações</th></tr>';
+  arr.forEach(function(n){
+    var botao=enviadas
+      ?'<button class="btn peq" onclick="event.stopPropagation();reenviar(\''+n.numero+'\')">Reenviar</button>'
+      :'<button class="btn peq" onclick="event.stopPropagation();enviar(\''+n.numero+'\',false)">Enviar</button>';
+    html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td>'+esc(n.cliente)+'</td><td class="col-tipo">'+esc(n.tipo)+'</td><td><span class="etiqueta'+(n.status==='Enviada'?' enviada':'')+'">'+esc(n.status)+'</span></td><td class="col-data">'+esc(n.dataEnvio||'—')+'</td><td>'+botao+'</td></tr>';
+  });
+  document.getElementById(id).innerHTML=html+'</table>';
+}
+function renderClientes(){
+  document.getElementById('lista-cli').innerHTML=DADOS.clientes.map(function(c){
+    return '<table><tr class="linha" style="cursor:default"><td><div class="n">'+esc(c.nome)+'</div><div class="c">'+esc(c.cnpj||'')+(c.email?' · '+esc(c.email):' · sem e-mail cadastrado')+'</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sec peq" onclick="abrirCliente('+c.row+')">Editar</button> <button class="btn sec peq" onclick="excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')">Excluir</button></td></tr></table>';
+  }).join('')||'<div class="vazio">Nenhum cliente.</div>';
+}
+function mostrar(aba,btn){
+  ['inicio','enviar','enviadas','clientes'].forEach(function(a){document.getElementById('aba-'+a).style.display=a===aba?'block':'none';});
+  document.querySelectorAll('[data-aba]').forEach(function(b){ b.classList.toggle('ativo', b.getAttribute('data-aba')===aba); });
+  window.scrollTo(0,0);
+}
+function detalhe(numero){
+  var n=null; DADOS.pendentes.concat(DADOS.enviadas).forEach(function(x){if(x.numero===String(numero))n=x;});
+  if(!n)return;
+  var hist=n.historico&&n.historico.length?'<h2>Histórico de envios</h2><table><tr><th>Ação</th><th>E-mail</th><th>Data</th><th>Hora</th></tr>'+n.historico.map(function(h){return '<tr><td>'+esc(h.acao)+'</td><td>'+esc(h.email)+'</td><td>'+esc(h.data)+'</td><td>'+esc(h.hora)+'</td></tr>';}).join('')+'</table>':'<p class="obs">Ainda não há envios registrados para esta nota.</p>';
+  var btns=n.status==='Enviada'
+    ?'<button class="btn" onclick="reenviar(\''+n.numero+'\')">Reenviar esta nota</button>'
+    :'<button class="btn" onclick="enviar(\''+n.numero+'\',false)">Enviar por e-mail</button>';
+  document.getElementById('modal-caixa').innerHTML=
+    '<h3>Nota '+esc(n.numero)+' · '+esc(n.tipo)+'</h3><dl>'+
+    '<dt>Cliente</dt><dd>'+esc(n.cliente)+'</dd>'+
+    '<dt>CNPJ / CPF</dt><dd>'+esc(n.cnpj||'')+'</dd>'+
+    '<dt>Arquivo</dt><dd>'+esc(n.arquivo||'')+'</dd>'+
+    '<dt>Status</dt><dd>'+esc(n.status)+'</dd>'+
+    '<dt>E-mail enviado</dt><dd>'+esc(n.emailEnviado||'—')+'</dd>'+
+    '<dt>Data de envio</dt><dd>'+esc(n.dataEnvio||'—')+'</dd></dl>'+hist+
+    '<div class="acoes">'+btns+'<button class="btn sec" onclick="fechar()">Fechar</button></div>';
+  document.getElementById('modal').style.display='flex';
+}
+function fechar(){document.getElementById('modal').style.display='none';}
+function abrirCliente(row){
+  var c=null; if(row){ DADOS.clientes.forEach(function(x){if(x.row===row)c=x;}); }
+  document.getElementById('titulo-cliente').textContent=c?('Editar cliente — '+c.nome):'Novo cliente';
+  document.getElementById('cli-row').value=c?c.row:'';
+  document.getElementById('cli-nome').value=c?c.nome:'';
+  document.getElementById('cli-cnpj').value=c?c.cnpj:'';
+  document.getElementById('cli-email').value=c?c.email:'';
+  document.getElementById('cli-tel').value=c?c.telefone:'';
+  document.getElementById('cli-obs').value=c?c.obs:'';
+  document.getElementById('modal-cliente').style.display='flex';
+}
+function fecharCliente(){document.getElementById('modal-cliente').style.display='none';}
+function salvarCliente(){
+  var cli={row:document.getElementById('cli-row').value?Number(document.getElementById('cli-row').value):0,nome:document.getElementById('cli-nome').value,cnpj:document.getElementById('cli-cnpj').value,email:document.getElementById('cli-email').value,telefone:document.getElementById('cli-tel').value,obs:document.getElementById('cli-obs').value};
+  if(!cli.nome.trim()){msg('O nome do cliente é obrigatório.',true);return;}
+  msg('Salvando cliente…');
+  apiPost({action:'saveClient',cliente:cli}).then(function(){ msg('Cliente salvo.'); fecharCliente(); carregar(); }).catch(erro);
+}
+function excluirCliente(row,nome){
+  if(!confirm('Excluir o cliente "'+nome+'"? Esta ação não pode ser desfeita.'))return;
+  msg('Excluindo cliente…');
+  apiPost({action:'deleteClient',row:row}).then(function(){ msg('Cliente excluído.'); carregar(); }).catch(erro);
+}
+function enviar(numero,reenvio){
+  var n=null; DADOS.pendentes.concat(DADOS.enviadas).forEach(function(x){if(x.numero===String(numero))n=x;});
+  if(!confirm((reenvio?'Reenviar':'Enviar')+' a nota '+numero+' para o e-mail cadastrado do cliente '+(n?n.cliente:'')+'?'))return;
+  msg('Enviando…');
+  apiPost({action:'sendNota',numero:numero,reenvio:reenvio}).then(function(r){
+    msg('Nota '+r.numero+(r.reenvio?' reenviada':' enviada')+' para '+r.email+' em '+r.data+' às '+r.hora+'.');
+    fechar(); carregar();
+  }).catch(erro);
+}
+function reenviar(numero){enviar(numero,true);}
+function upload(){
+  var f=document.getElementById('pdf').files[0];
+  if(!f){msg('Escolha um arquivo PDF.',true);return;}
+  var r=new FileReader();
+  r.onload=function(e){
+    msg('Enviando PDF…');
+    apiPost({action:'uploadPdf',base64:e.target.result.split(',')[1],fileName:f.name}).then(function(){
+      msg('PDF enviado para a pasta A Enviar.'); document.getElementById('pdf').value=''; carregar();
+    }).catch(erro);
+  };
+  r.readAsDataURL(f);
+}
+function msg(t,err){ var m=document.getElementById('msg'); m.style.display='block'; m.textContent=t; m.className=err?'erro':''; }
+function erro(e){msg('Erro: '+(e&&e.message?e.message:e),true);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+carregar();
+</script>
+</body>
+</html>
