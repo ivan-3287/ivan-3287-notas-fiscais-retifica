@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Notas Fiscais - Retifica</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
@@ -11,62 +14,99 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --ink:#111;--mut:#6b6b6b;--line:#e8e8e8;--bg:#fbfbfb;--radius:12px;
-    /* Escala tipográfica única — usada em todo o aplicativo */
-    --fs-xs:12px;--fs-sm:13px;--fs-base:15px;--fs-lg:18px;--fs-xl:20px;--fs-2xl:30px;
+    --bg:#fcfbf8;--surface:#fffefb;--ink:#1d1b18;--ink2:#4c4943;--mut:#716d64;--faint:#85817a;
+    --line:#eae6de;--line2:#f0ece4;--soft:#f5f2ec;--soft2:#efeae1;--border:#e4ded2;
+    --accent:#8a6a42;--amber:#d99a06;--green:#1e8e4f;--red:#b00;
+    --r:12px;--ease:cubic-bezier(.22,1,.36,1);
+    --fs-xs:12px;--fs-sm:13px;--fs-base:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:36px;
   }
-  body{font-family:system-ui,-apple-system,"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-base);line-height:1.45;-webkit-font-smoothing:antialiased}
-  header.top{border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;background:#fff}
-  header.top h1{font-size:var(--fs-lg);letter-spacing:-.01em}
-  header.top span{font-size:var(--fs-xs);color:var(--mut)}
+  body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-base);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  /* ----- Cabeçalho de portal (mobile) ----- */
+  header.top{border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--surface)}
+  header.top .brand{display:flex;align-items:center;gap:10px}
+  header.top .brand .marca{width:34px;height:34px;background:var(--accent);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  header.top .brand b{display:block;font-size:15px;line-height:1.25}
+  header.top .brand span{font-size:var(--fs-xs);color:var(--mut)}
+  header.top>span{font-size:var(--fs-xs);color:var(--mut)}
   .topbar{display:none}
   .layout{display:flex}
-  aside.side{display:none}
-  main{flex:1;max-width:1020px;margin:0 auto;padding:16px 16px 140px;width:100%}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px 12px;text-align:left}
-  .card b{display:block;font-size:var(--fs-2xl);margin-top:2px;letter-spacing:-.02em;font-weight:700}
-  .card span{font-size:var(--fs-xs);color:var(--mut)}
-  h2{font-size:var(--fs-lg);margin:16px 0 10px;letter-spacing:-.01em}
-  h3{font-size:var(--fs-base);margin:18px 0 8px}
+  main{flex:1;max-width:1240px;margin:0 auto;padding:28px 20px 140px;width:100%}
+  h1{font-size:var(--fs-2xl);font-weight:620;letter-spacing:-.035em;line-height:1.15}
+  h2{font-size:var(--fs-lg);font-weight:680;margin:0 0 12px;letter-spacing:-.01em}
+  h3{font-size:var(--fs-base);font-weight:680;margin:18px 0 8px}
   p.obs{color:var(--mut);font-size:var(--fs-sm);margin:6px 0 14px}
-  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:12px;padding:12px 20px;font-size:var(--fs-base);font-weight:600;cursor:pointer;min-height:48px}
-  .btn.sec{background:#fff;color:var(--ink);border-color:#dcdcdc}
-  .btn.peq{padding:8px 14px;font-size:var(--fs-sm);min-height:40px;white-space:nowrap;border-radius:999px}
+  /* ----- Métricas abertas (sem cartão) ----- */
+  .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:6px 0 44px}
+  .metrica{padding:2px 28px 2px 0;border-left:1px solid var(--line)}
+  .metrica:first-child{border-left:none;padding-left:0}
+  .metrica+.metrica{padding-left:28px}
+  .metrica span{font-size:var(--fs-sm);color:var(--mut)}
+  .metrica b{display:block;font-size:39px;font-weight:330;letter-spacing:-.04em;line-height:1.1;margin-top:4px}
+  .grid-inicio{display:grid;grid-template-columns:1.9fr 1fr;gap:76px;margin-bottom:54px}
+  .side-stack{display:grid;gap:54px;align-content:start}
+  .rowline{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+  .rowline:last-child{border-bottom:none}
+  .rowline:hover{background:var(--soft)}
+  .rowline .chip{flex:none;font-size:var(--fs-xs);font-weight:700;border:1px solid var(--border);border-radius:999px;padding:3px 9px;background:var(--surface)}
+  .rowline .quem{flex:1;min-width:0}
+  .rowline .quem b{display:block;font-weight:600}
+  .rowline .quem span{font-size:var(--fs-sm);color:var(--mut)}
+  .rowline .valor{font-weight:600;white-space:nowrap}
+  .rowline .data{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
+  /* ----- Botões: uma só altura, raio único ----- */
+  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:var(--r);padding:0 20px;font-size:var(--fs-base);font-weight:600;font-family:inherit;cursor:pointer;min-height:44px;transition:opacity .18s var(--ease),background .18s var(--ease)}
+  .btn:hover{opacity:.88}
+  .btn.sec{background:var(--surface);color:var(--ink);border-color:var(--border)}
+  .btn.sec:hover{background:var(--soft)}
+  .btn.peq{padding:0 14px;font-size:var(--fs-sm);min-height:40px;white-space:nowrap;border-radius:999px}
   .btn:disabled{opacity:.4}
-  .btn.ghost{background:none;border:none;color:var(--ink);font-size:var(--fs-sm);padding:8px 10px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .link-discreto{background:none;border:none;color:#9a9a9a;font-size:var(--fs-sm);padding:8px 6px;min-height:40px;cursor:pointer}
+  .btn.ghost{background:none;border:none;color:var(--ink);font-size:var(--fs-sm);padding:8px 10px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .link-discreto{background:none;border:none;color:#9a9a9a;font-size:var(--fs-sm);padding:8px 6px;min-height:44px;cursor:pointer}
   .link-discreto:hover{color:var(--ink);text-decoration:underline}
+  /* ----- Ícones de ação por linha (34px, tooltip) ----- */
+  .icon-btn{position:relative;width:34px;height:34px;flex:none;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .18s var(--ease),color .18s var(--ease)}
+  .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .icon-btn:hover{background:var(--soft);color:var(--ink)}
+  .icon-btn:hover::after,.icon-btn:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:0;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:40;pointer-events:none}
+  .icon-btn:focus-visible{outline:2px solid rgba(138,106,66,.45);outline-offset:1px}
+  .icon-btn.perigo:hover{color:var(--red);background:#fdf3f3}
+  td.acoes-cell{white-space:nowrap;text-align:right}
+  td.acoes-cell .icon-btn{margin-left:2px}
+  /* ----- Barras de ferramentas ----- */
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid #dcdcdc;border-radius:10px;padding:11px 12px;font-size:var(--fs-base);font-family:inherit;background:#fff}
-  .toolbar input:focus,.toolbar select:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid var(--border);border-radius:var(--r);padding:0 14px;font-size:var(--fs-base);font-family:inherit;background:var(--soft);min-height:44px}
+  .toolbar input:focus,.toolbar select:focus{outline:2px solid rgba(138,106,66,.45);outline-offset:1px;background:var(--surface)}
   .abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
-  .abas button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 14px;font-size:var(--fs-base);cursor:pointer;color:var(--mut)}
+  .abas button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 14px;font-size:var(--fs-base);font-family:inherit;cursor:pointer;color:var(--mut)}
   .abas button.ativo{font-weight:700;color:var(--ink);border-bottom-color:var(--ink)}
-  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
-  th,td{border-bottom:1px solid var(--line);padding:13px 10px;text-align:left;vertical-align:middle}
+  /* ----- Tabela aberta, linhas enxutas ----- */
+  table{width:100%;border-collapse:collapse;font-size:14px;background:transparent}
+  th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:middle}
   th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
   .linha{cursor:pointer}
-  .linha:hover{background:#fafafa}
-  .etiqueta{font-size:var(--fs-xs);border:1px solid var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
-  .etiqueta.enviada{background:var(--ink);color:#fff}
+  .linha:hover{background:var(--soft)}
+  .etiqueta{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);background:var(--soft);border-radius:999px;padding:4px 10px;white-space:nowrap;color:var(--ink2)}
+  .etiqueta .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .etiqueta.pendente .dot{background:var(--amber)}
+  .etiqueta.enviada .dot{background:var(--green)}
   .vazio{color:#777;padding:28px 0;text-align:center}
   .vazio .btn{margin-top:12px}
   .n{font-weight:700}
   .c{color:var(--mut);font-size:var(--fs-sm)}
   .nome-2linhas{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #msg{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px;display:none;font-size:var(--fs-sm)}
-  #msg.erro{border-color:#b00;color:#b00}
-  #estado{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px;display:none;font-size:var(--fs-sm);text-align:center;color:var(--mut)}
-  #estado.erro{border-color:#b00;color:#b00}
-  nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-  nav.bottom button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11px;cursor:pointer;color:var(--mut);min-height:58px}
+  #msg{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:14px;display:none;font-size:var(--fs-sm)}
+  #msg.erro{border-color:var(--red);color:var(--red)}
+  #estado{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:14px;display:none;font-size:var(--fs-sm);text-align:center;color:var(--mut)}
+  #estado.erro{border-color:var(--red);color:var(--red)}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(252,251,248,.96);border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  nav.bottom button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11px;font-family:inherit;cursor:pointer;color:var(--mut);min-height:58px}
   nav.bottom button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
   nav.bottom button.ativo{font-weight:700;color:var(--ink)}
   nav.bottom button.ativo svg{stroke-width:2.4}
-  .fab{position:fixed;right:16px;bottom:86px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:28px;line-height:1;cursor:pointer;z-index:25;display:flex;align-items:center;justify-content:center}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto;z-index:30}
-  .modal .caixa{background:#fff;width:100%;max-width:560px;padding:20px;border-radius:16px}
+  .fab{position:fixed;right:16px;bottom:86px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:28px;line-height:1;cursor:pointer;z-index:25;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(29,27,24,.18)}
+  .modal{position:fixed;inset:0;background:rgba(29,27,24,.4);display:none;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto;z-index:30;transition:opacity .18s var(--ease)}
+  .modal .caixa{background:var(--surface);width:100%;max-width:560px;padding:24px;border-radius:16px;box-shadow:0 24px 60px rgba(29,27,24,.18)}
   .modal h3{font-size:var(--fs-lg);margin:0 0 12px}
   .modal dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
   .modal dt{color:var(--mut)}
@@ -74,97 +114,97 @@
   .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .campo{margin-bottom:12px}
   .campo label{display:block;font-size:var(--fs-sm);color:var(--mut);margin-bottom:4px}
-  .campo input,.campo textarea,.campo select{width:100%;border:1px solid #dcdcdc;border-radius:10px;padding:11px 12px;font-size:var(--fs-base);font-family:inherit;background:#fff}
-  .campo input:disabled,.campo textarea:disabled,.campo select:disabled{background:#f7f7f7;color:var(--ink)}
-  .campo input:focus,.campo textarea:focus,.campo select:focus{outline:2px solid var(--ink);outline-offset:1px}
-  .campo .erro-campo{display:none;color:#b00;font-size:var(--fs-xs);margin-top:4px}
-  .campo.invalido input{border-color:#b00}
+  .campo input,.campo textarea,.campo select{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:var(--fs-base);font-family:inherit;background:var(--surface)}
+  .campo input:disabled,.campo textarea:disabled,.campo select:disabled{background:var(--soft);color:var(--ink)}
+  .campo input:focus,.campo textarea:focus,.campo select:focus{outline:2px solid rgba(138,106,66,.45);outline-offset:1px}
+  .campo .erro-campo{display:none;color:var(--red);font-size:var(--fs-xs);margin-top:4px}
+  .campo.invalido input{border-color:var(--red)}
   .campo.invalido .erro-campo{display:block}
-  .campo input[readonly]{background:#f7f7f7}
-  .sugestoes{border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:-6px;margin-bottom:12px;max-height:180px;overflow:auto;display:none}
-  .sugestoes button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #f0f0f0;padding:11px 12px;font-size:var(--fs-base);cursor:pointer}
+  .campo input[readonly]{background:var(--soft)}
+  .sugestoes{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:-6px;margin-bottom:12px;max-height:180px;overflow:auto;display:none}
+  .sugestoes button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line2);padding:11px 12px;font-size:var(--fs-base);font-family:inherit;cursor:pointer}
   .sugestoes button:last-child{border-bottom:none}
   #install{width:100%;margin-top:14px}
   input[type=file].oculto{display:none}
-  .upload-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:var(--fs-sm)}
+  .upload-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:var(--fs-sm)}
   .upload-item:last-child{border-bottom:none}
   .upload-item .ok{color:var(--ink);font-weight:700}
-  .upload-item .falha{color:#b00}
-  .previa{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfbfb;margin-bottom:12px}
+  .upload-item .falha{color:var(--red)}
+  .previa{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--soft);margin-bottom:12px}
   .previa .rotulo{font-size:var(--fs-xs);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
   .previa .valor{font-size:var(--fs-base);margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
-  .secao-ajuste{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px;margin-bottom:14px}
+  /* ----- Ajustes: seções abertas, sem cartão ----- */
+  .secao-ajuste{border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:0 0 24px;margin-bottom:24px}
+  .secao-ajuste:last-child{border-bottom:none}
   .secao-ajuste h3{margin:0 0 6px;font-size:var(--fs-base)}
   .secao-ajuste p{font-size:var(--fs-sm);color:var(--mut);margin-bottom:10px}
   .lista-simples{list-style:none;font-size:var(--fs-sm)}
-  .lista-simples li{padding:9px 0;border-bottom:1px solid #f0f0f0}
+  .lista-simples li{padding:9px 0;border-bottom:1px solid var(--line2)}
   .lista-simples li:last-child{border-bottom:none}
   .lista-simples .c{font-size:var(--fs-xs)}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
-  .chips code{font-size:var(--fs-xs);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#f7f7f7}
-  /* Telas de acesso (senha) */
+  .chips code{font-size:var(--fs-xs);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--soft)}
   .tela-acesso{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
-  .tela-acesso .caixa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center}
-  .tela-acesso .marca{width:52px;height:52px;background:var(--ink);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin:0 auto 14px}
+  .tela-acesso .caixa{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 24px 60px rgba(29,27,24,.10)}
+  .tela-acesso .marca{width:52px;height:52px;background:var(--accent);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin:0 auto 14px}
   .tela-acesso h1{font-size:var(--fs-xl);margin-bottom:6px}
   .tela-acesso p{font-size:var(--fs-sm);color:var(--mut);margin-bottom:16px;text-align:left}
   .tela-acesso .campo{text-align:left}
-  .tela-acesso .erro-txt{display:none;color:#b00;font-size:var(--fs-sm);margin:0 0 12px;text-align:left}
+  .tela-acesso .erro-txt{display:none;color:var(--red);font-size:var(--fs-sm);margin:0 0 12px;text-align:left}
   @media (max-width:768px){
-    .cards{grid-template-columns:repeat(3,1fr);gap:8px}
-    .card{padding:12px 8px}
-    .card b{font-size:24px}
+    .metricas{grid-template-columns:repeat(2,1fr);gap:20px 0;margin-bottom:36px}
+    .metrica{padding:2px 16px 2px 0}
+    .metrica+.metrica{padding-left:16px}
+    .metrica:nth-child(3){border-left:none;padding-left:0}
+    .metrica b{font-size:31px}
+    .grid-inicio{grid-template-columns:1fr;gap:44px}
+    .btn{min-height:50px}
+    .icon-btn{width:42px;height:42px}
     .toolbar{flex-direction:column}
-    .toolbar input,.toolbar select{width:100%;min-width:0}
-    /* Listas como cartões compactos de aplicativo, não como tabela de ERP */
+    .toolbar input,.toolbar select{width:100%;min-width:0;min-height:50px}
     #lista-notas table{display:block;background:transparent}
     #lista-notas thead{display:none}
     #lista-notas tbody{display:block}
-    #lista-notas tr.linha{display:grid;grid-template-columns:1fr auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;gap:2px 10px}
+    #lista-notas tr.linha{display:grid;grid-template-columns:1fr auto;background:transparent;border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:0;gap:2px 10px}
     #lista-notas td{display:block;border-bottom:none;padding:2px 0}
     #lista-notas td:nth-child(1){grid-column:1;grid-row:1;font-size:var(--fs-base)}
     #lista-notas td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
     #lista-notas td:nth-child(2){grid-column:1 / -1;grid-row:2;color:var(--mut);font-size:var(--fs-sm)}
     #lista-notas td:nth-child(3),#lista-notas td:nth-child(5),#lista-notas td:nth-child(6){display:none}
-    #lista-notas td:last-child{grid-column:1 / -1;grid-row:3;display:flex;justify-content:flex-end;padding-top:6px}
+    #lista-notas td:last-child{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;padding-top:0}
     #lista-cli table{display:block;background:transparent}
     #lista-cli thead{display:none}
     #lista-cli tbody{display:block}
-    #lista-cli tr.linha{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+    #lista-cli tr.linha{display:block;background:transparent;border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:0}
     #lista-cli td{display:block;border-bottom:none;padding:2px 0}
     #lista-cli td:last-child{display:flex;justify-content:flex-end;gap:4px;padding-top:6px}
     .modal{align-items:stretch;padding:0}
-    .modal .caixa{max-width:none;min-height:100%;border-radius:0}
+    .modal .caixa{max-width:none;min-height:100%;border-radius:0;box-shadow:none}
     .modal dl{grid-template-columns:110px 1fr}
   }
   @media (min-width:1024px){
     header.top{display:none}
-    .topbar{display:flex;align-items:center;gap:16px;position:sticky;top:0;background:rgba(251,251,251,.92);padding:18px 28px 14px;z-index:5}
-    .topbar h2{margin:0;font-size:var(--fs-xl)}
-    .topbar input{flex:1;max-width:420px;border:1px solid #dcdcdc;border-radius:999px;padding:10px 16px;font-size:14px;font-family:inherit;background:#fff}
-    .topbar input:focus{outline:2px solid var(--ink);outline-offset:1px}
-    .topbar span{font-size:var(--fs-sm);color:var(--mut);margin-left:auto;white-space:nowrap}
-    aside.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:232px;border-right:1px solid var(--line);padding:18px 12px;background:#fff;z-index:10}
-    aside.side .logo{padding:2px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:14px;display:flex;align-items:center;gap:10px}
-    aside.side .logo .marca{width:36px;height:36px;flex:none;background:var(--ink);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-    aside.side .logo b{display:block;font-size:16px;line-height:1.2}
-    aside.side .logo span{font-size:var(--fs-xs);color:var(--mut)}
-    aside.side button{display:flex;align-items:center;gap:12px;background:none;border:none;border-radius:10px;padding:12px 12px;font-size:var(--fs-base);cursor:pointer;color:var(--ink);text-align:left;width:100%;margin-bottom:2px}
-    aside.side button svg{width:20px;height:20px;flex:none}
-    aside.side button:hover{background:#f5f5f5}
-    aside.side button.ativo{font-weight:700;background:var(--ink);color:#fff}
-    aside.side button.ativo svg{stroke:#fff}
-    aside.side .recolher{margin-top:auto}
-    body.colapsado aside.side{width:72px;padding:18px 10px}
-    body.colapsado aside.side .logo b,body.colapsado aside.side .logo span,body.colapsado aside.side button span{display:none}
-    body.colapsado aside.side .logo{justify-content:center;padding:2px 0 16px}
-    body.colapsado aside.side button{justify-content:center;padding:12px 0}
-    body.colapsado .layout{margin-left:72px}
+    .topbar{display:flex;align-items:center;gap:28px;position:sticky;top:0;background:rgba(252,251,248,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);height:70px;padding:0 40px;z-index:5}
+    .topbar .brand{display:flex;align-items:center;gap:12px}
+    .topbar .brand .marca{width:36px;height:36px;flex:none;background:var(--accent);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+    .topbar .brand b{display:block;font-size:16px;line-height:1.2}
+    .topbar .brand span{font-size:var(--fs-xs);color:var(--mut)}
+    .topbar nav{display:flex;gap:4px;height:100%}
+    .topbar nav button{background:none;border:none;border-bottom:2px solid transparent;padding:0 14px;font-size:var(--fs-base);font-family:inherit;cursor:pointer;color:var(--mut);height:100%}
+    .topbar nav button:hover{color:var(--ink)}
+    .topbar nav button.ativo{font-weight:700;color:var(--ink);border-bottom-color:var(--accent)}
+    .topbar .conta{margin-left:auto;display:flex;align-items:center;gap:10px;text-align:right}
+    .topbar .conta .avatar{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+    .topbar .conta b{display:block;font-size:var(--fs-sm);font-weight:600}
+    .topbar .conta span{font-size:var(--fs-xs);color:var(--mut)}
+    .topbar .conta .atualizado{display:block;font-size:var(--fs-xs);color:var(--faint)}
     nav.bottom{display:none}
     .fab{right:28px;bottom:28px}
-    .layout{margin-left:232px}
-    main{padding:8px 28px 40px}
-    #aba-inicio .cards{margin-top:4px}
+    main{padding:44px 40px 60px}
+    #titulo-pagina{margin:0 0 28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
   }
 </style>
 </head>
@@ -205,26 +245,45 @@
 
 <!-- ===== Aplicativo ===== -->
 <div id="app" style="display:none">
-<header class="top"><h1>Notas Fiscais</h1><span id="atualizado-topo">Retifica A Solução</span></header>
+<header class="top"><div class="brand"><div class="marca">R</div><div><b>Retifica A Solução</b><span>Portal de Notas Fiscais</span></div></div><span id="atualizado-topo">Retifica A Solução</span></header>
 <div class="layout">
-  <aside class="side">
-    <div class="logo"><div class="marca">NF</div><div><b>Notas Fiscais</b><span>Retifica A Solução</span></div></div>
-    <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Início</span></button>
-    <button data-aba="notas" onclick="mostrar('notas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>Notas Fiscais</span></button>
-    <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Clientes</span></button>
-    <button data-aba="ajustes" onclick="mostrar('ajustes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></button>
-    <button class="recolher" onclick="document.body.classList.toggle('colapsado')" title="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button>
-  </aside>
   <main>
-    <div class="topbar"><h2 id="titulo-tela">Início</h2><input id="busca-topo" type="search" placeholder="Buscar por número ou cliente…" oninput="buscaTopo(this.value)"><span id="atualizado-topbar">Retifica A Solução</span></div>
+    <div class="topbar">
+      <div class="brand"><div class="marca">R</div><div><b>Retifica A Solução</b><span>Portal de Notas Fiscais</span></div></div>
+      <nav>
+        <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)">Início</button>
+        <button data-aba="notas" onclick="mostrar('notas',this)">Notas Fiscais</button>
+        <button data-aba="clientes" onclick="mostrar('clientes',this)">Clientes</button>
+        <button data-aba="ajustes" onclick="mostrar('ajustes',this)">Ajustes</button>
+      </nav>
+      <div class="conta"><div><b>asolucaofaturamento@gmail.com</b><span>Conta da empresa</span><span class="atualizado" id="atualizado-topbar"></span></div><div class="avatar">AS</div></div>
+    </div>
+    <h1 id="titulo-pagina">Início</h1>
     <div id="msg"></div>
     <div id="estado"></div>
 
     <section id="aba-inicio">
-      <div class="cards">
-        <div class="card"><span>A enviar</span><b id="c-pend">–</b></div>
-        <div class="card"><span>Enviadas</span><b id="c-env">–</b></div>
-        <div class="card"><span>Clientes</span><b id="c-cli">–</b></div>
+      <div class="metricas">
+        <div class="metrica"><span>A enviar</span><b id="c-pend">–</b></div>
+        <div class="metrica"><span>Valor pendente</span><b id="c-valor">–</b></div>
+        <div class="metrica"><span>Enviadas</span><b id="c-env">–</b></div>
+        <div class="metrica"><span>Clientes</span><b id="c-cli">–</b></div>
+      </div>
+      <div class="grid-inicio">
+        <div>
+          <h2>Próximas a enviar</h2>
+          <div id="proximas"></div>
+        </div>
+        <div class="side-stack">
+          <div>
+            <h2>Precisa de atenção</h2>
+            <div id="atencao"></div>
+          </div>
+          <div>
+            <h2>Atividade recente</h2>
+            <div id="atividade"></div>
+          </div>
+        </div>
       </div>
       <h2>Upload de PDF</h2>
       <p class="obs">Salve o arquivo como “número - cliente - tipo.pdf” (ex.: 335 - TGL - NFS-e.pdf). Dá para escolher vários PDFs de uma vez.</p>
@@ -236,7 +295,6 @@
     </section>
 
     <section id="aba-notas" style="display:none">
-      <h2>Notas Fiscais</h2>
       <div class="abas">
         <button id="tab-pend" class="ativo" onclick="trocarTabNotas('pendentes')">A Enviar</button>
         <button id="tab-env" onclick="trocarTabNotas('enviadas')">Enviadas</button>
@@ -262,7 +320,6 @@
     </section>
 
     <section id="aba-clientes" style="display:none">
-      <h2>Clientes</h2>
       <div class="toolbar">
         <input id="busca-cli" type="search" placeholder="Buscar cliente…" oninput="renderClientes()">
       </div>
@@ -271,7 +328,6 @@
     </section>
 
     <section id="aba-ajustes" style="display:none">
-      <h2>Ajustes</h2>
 
       <div class="secao-ajuste">
         <h3>Verificação do Drive</h3>
@@ -379,6 +435,35 @@ function sha256(ascii){
 function sha256hex(s){ return sha256(unescape(encodeURIComponent(s))); }
 
 var DADOS=null, deferredPrompt=null, AUTH=sessionStorage.getItem('nf-auth')||null;
+/* Valores e datas de emissão extraídos dos PDFs das notas (a planilha ainda
+   não traz Valor nem Data de cadastro). Usado só como fallback de exibição:
+   quando a API trouxer o dado, vale o dado da API. */
+var DADOS_FALLBACK={
+ '303':{valor:3124.67,data:'10/11/2026'},'319':{valor:2810.60,data:'02/12/2026'},
+ '325':{valor:300.00,data:'08/12/2026'},'327':{valor:3000.00,data:'11/12/2026'},
+ '328':{valor:3500.00,data:'11/12/2026'},'329':{valor:5491.99,data:'15/12/2026'},
+ '330':{valor:9209.90,data:'16/12/2026'},'331':{valor:2900.00,data:'17/12/2026'},
+ '335':{valor:6570.00,data:'18/12/2026'},'337':{valor:3285.00,data:'22/12/2026'},
+ '338':{valor:27770.00,data:'22/12/2026'},'4929':{valor:1300.00,data:'02/12/2026'},
+ '4933':{valor:10842.01,data:'15/12/2026'},'4935':{valor:10790.10,data:'16/12/2026'},
+ '4941':{valor:3342.71,data:'22/12/2026'}};
+function valorNota(n){
+  if(n.valor!==''&&n.valor!=null) return Number(String(n.valor).replace(/[^\d.,-]/g,'').replace(',','.'));
+  var f=DADOS_FALLBACK[String(n.numero)]; return f?f.valor:null;
+}
+function emissaoNota(n){
+  if(n.dataCadastro) return n.dataCadastro;
+  var f=DADOS_FALLBACK[String(n.numero)]; return f?f.data:'';
+}
+/* Um único registro por envio na exibição (não apaga nada da planilha). */
+function dedupHistorico(h){
+  var vistos={}, out=[];
+  (h||[]).forEach(function(x){
+    var k=[x.acao,x.email,x.data,x.hora].join('|');
+    if(!vistos[k]){ vistos[k]=true; out.push(x); }
+  });
+  return out;
+}
 var SENHA_DISPONIVEL=false; /* true só quando a API confirma hasSenha (v3 implantada) */
 var ABA='inicio', ABA_NOTAS='pendentes', NOTA_EDITANDO=null, CLIENTE_MODO=null;
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
@@ -480,6 +565,9 @@ function carregar(){
     document.getElementById('c-pend').textContent=d.counts.pendentes;
     document.getElementById('c-env').textContent=d.counts.enviadas;
     document.getElementById('c-cli').textContent=d.counts.clientes;
+    var totalPend=d.pendentes.reduce(function(s,n){ var v=valorNota(n); return s+(v||0); },0);
+    document.getElementById('c-valor').textContent='R$ '+totalPend.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    renderInicio();
     var opts='<option value="">Todos os clientes</option>'+d.clientes.map(function(c){ return '<option>'+esc(c.nome)+'</option>'; }).join('');
     document.getElementById('filtro-cli-notas').innerHTML=opts;
     renderNotas(); renderClientes(); renderAjustes();
@@ -494,11 +582,8 @@ function mostrar(aba,btn){
   ['inicio','notas','clientes','ajustes'].forEach(function(a){document.getElementById('aba-'+a).style.display=a===aba?'block':'none';});
   document.querySelectorAll('[data-aba]').forEach(function(b){ b.classList.toggle('ativo', b.getAttribute('data-aba')===aba); });
   var titulos={inicio:'Início',notas:'Notas Fiscais',clientes:'Clientes',ajustes:'Ajustes'};
-  var t=document.getElementById('titulo-tela'); if(t) t.textContent=titulos[aba]||'Notas Fiscais';
+  var t=document.getElementById('titulo-pagina'); if(t) t.textContent=titulos[aba]||'Notas Fiscais';
   window.scrollTo(0,0);
-}
-function buscaTopo(v){
-  var p=document.getElementById('busca-notas'); if(p){ p.value=v; if(ABA!=='notas') mostrar('notas'); renderNotas(); }
 }
 function trocarTabNotas(tab){
   ABA_NOTAS=tab;
@@ -549,15 +634,37 @@ function renderNotas(){
       :'<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" style="width:44px;height:44px;margin:0 auto 10px;display:block"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.<br><button class="btn" onclick="trocarTabNotas(\'pendentes\')">Ver notas a enviar</button></div>';
     el.innerHTML=vazio; return;
   }
-  var html='<table><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th>Valor</th><th>Data</th><th>Ações</th></tr>';
+  var html='<table><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th>Valor</th><th>Emissão</th><th></th></tr>';
   arr.forEach(function(n){
     var enviada=n.status==='Enviada';
-    var botao=enviada
-      ?'<button class="btn peq" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',true)">Reenviar</button>'
-      :'<button class="btn peq" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',false)">Enviar</button>';
-    html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':'')+'">'+esc(n.status)+'</span></td><td>'+(n.valor!==''&&n.valor!=null?'R$ '+esc(fmtValor(n.valor)):'—')+'</td><td>'+esc(n.dataEnvio||n.dataCadastro||'—')+'</td><td>'+botao+'</td></tr>';
+    var v=valorNota(n), em=emissaoNota(n);
+    var icone=enviada
+      ?'<button class="icon-btn" data-tip="Reenviar nota" aria-label="Reenviar nota" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',true)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>'
+      :'<button class="icon-btn" data-tip="Enviar nota" aria-label="Enviar nota" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',false)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>';
+    var olho='<button class="icon-btn" data-tip="Visualizar nota" aria-label="Visualizar nota" onclick="event.stopPropagation();detalhe(\''+n.numero+'\')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+    html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':'')+'"><span class="dot"></span>'+esc(n.status)+'</span></td><td>'+(v!=null?'R$ '+esc(fmtValor(v)):'')+'</td><td>'+esc(em)+'</td><td class="acoes-cell">'+olho+icone+'</td></tr>';
   });
   el.innerHTML=html+'</table>';
+}
+function renderInicio(){
+  if(!DADOS) return;
+  var prox=document.getElementById('proximas');
+  var lista=ordenarNotas(DADOS.pendentes.slice()).slice(0,5);
+  prox.innerHTML=lista.length?lista.map(function(n){
+    var v=valorNota(n);
+    return '<div class="rowline" onclick="detalhe(\''+n.numero+'\')"><span class="chip">'+esc(n.numero)+'</span><div class="quem"><b>'+esc(n.cliente)+'</b><span>'+esc(n.tipo)+' · '+esc(emissaoNota(n))+'</span></div>'+(v!=null?'<span class="valor">R$ '+esc(fmtValor(v))+'</span>':'')+'</div>';
+  }).join(''):'<p class="obs">Nenhuma nota pendente.</p>';
+  var semEmail=DADOS.pendentes.filter(function(n){
+    var c=null; DADOS.clientes.forEach(function(x){ if(x.nome===n.cliente) c=x; });
+    return !(c&&c.email);
+  });
+  document.getElementById('atencao').innerHTML=semEmail.length
+    ?'<p class="obs">'+semEmail.length+' nota(s) sem e-mail cadastrado no cliente — cadastre o e-mail para poder enviar.</p>'+semEmail.slice(0,3).map(function(n){ return '<div class="rowline" onclick="mostrar(\'clientes\')"><span class="chip">'+esc(n.numero)+'</span><div class="quem"><b>'+esc(n.cliente)+'</b><span>Sem e-mail cadastrado</span></div></div>'; }).join('')
+    :'<p class="obs">Tudo certo: todos os clientes das notas pendentes têm e-mail.</p>';
+  var hist=dedupHistorico(DADOS.historicoGeral||[]);
+  document.getElementById('atividade').innerHTML=hist.length?hist.slice(0,3).map(function(h){
+    return '<div class="rowline"><div class="quem"><b>'+esc(h.acao)+' — nota '+esc(h.numero)+'</b><span>'+esc(h.cliente)+'</span></div><span class="data">'+esc(h.data)+'</span></div>';
+  }).join(''):'<p class="obs">Ainda não há envios registrados.</p>';
 }
 function fmtValor(v){
   if(v===''||v==null) return '—';
@@ -590,14 +697,16 @@ function detalhe(numero){
   document.getElementById('modal').style.display='flex';
 }
 function renderDetalheNota(n,editando){
-  var hist=n.historico&&n.historico.length?'<h3>Histórico de envios</h3><table><tr><th>Ação</th><th>E-mail</th><th>Data</th><th>Hora</th></tr>'+n.historico.map(function(h){return '<tr><td>'+esc(h.acao)+'</td><td>'+esc(h.email)+'</td><td>'+esc(h.data)+'</td><td>'+esc(h.hora)+'</td></tr>';}).join('')+'</table>':'<p class="obs">Ainda não há envios registrados para esta nota.</p>';
+  var histList=dedupHistorico(n.historico||[]);
+  var hist=histList.length?'<h3>Histórico de envios</h3><table><tr><th>Ação</th><th>E-mail</th><th>Data</th><th>Hora</th></tr>'+histList.map(function(h){return '<tr><td>'+esc(h.acao)+'</td><td>'+esc(h.email)+'</td><td>'+esc(h.data)+'</td><td>'+esc(h.hora)+'</td></tr>';}).join('')+'</table>':'<p class="obs">Ainda não há envios registrados para esta nota.</p>';
   var enviada=n.status==='Enviada';
   var corpo='';
   if(!editando){
     corpo='<h3>Nota '+esc(n.numero)+' · '+esc(n.tipo)+'</h3><dl>'+
       '<dt>Cliente</dt><dd>'+esc(n.cliente)+'</dd>'+
       '<dt>CNPJ / CPF</dt><dd>'+esc(n.cnpj||'—')+'</dd>'+
-      '<dt>Valor</dt><dd>'+(n.valor!==''&&n.valor!=null?'R$ '+esc(fmtValor(n.valor)):'—')+'</dd>'+
+      '<dt>Valor</dt><dd>'+(valorNota(n)!=null?'R$ '+esc(fmtValor(valorNota(n))):'—')+'</dd>'+
+      '<dt>Data de emissão</dt><dd>'+esc(emissaoNota(n)||'—')+'</dd>'+
       '<dt>Arquivo</dt><dd>'+esc(n.arquivo||'—')+'</dd>'+
       '<dt>Status</dt><dd>'+esc(n.status)+'</dd>'+
       '<dt>E-mail enviado</dt><dd>'+esc(n.emailEnviado||'—')+'</dd>'+
@@ -852,7 +961,7 @@ function renderClientes(){
   }
   var html='<table><tr><th>Cliente</th><th>Ações</th></tr>';
   lista.forEach(function(c){
-    html+='<tr class="linha" onclick="abrirCliente('+c.row+')"><td><div class="n nome-2linhas">'+esc(c.nome)+'</div><div class="c">'+esc(c.cnpj||'')+(c.email?' · '+esc(c.email):' · sem e-mail cadastrado')+'</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sec peq" onclick="event.stopPropagation();abrirCliente('+c.row+')">Editar</button> <button class="link-discreto" onclick="event.stopPropagation();excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')">Excluir</button></td></tr>';
+    html+='<tr class="linha" onclick="abrirCliente('+c.row+')"><td><div class="n nome-2linhas">'+esc(c.nome)+'</div><div class="c">'+esc(c.cnpj||'')+(c.email?' · '+esc(c.email):' · sem e-mail cadastrado')+'</div></td><td class="acoes-cell"><button class="icon-btn" data-tip="Editar cliente" aria-label="Editar cliente" onclick="event.stopPropagation();abrirCliente('+c.row+')"><svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button><button class="icon-btn perigo" data-tip="Excluir cliente" aria-label="Excluir cliente" onclick="event.stopPropagation();excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>';
   });
   el.innerHTML=html+'</table>';
 }
@@ -915,7 +1024,7 @@ function renderAjustes(){
   document.getElementById('tpl-assunto').value=tpl.assunto||'';
   document.getElementById('tpl-corpo').value=tpl.corpo||'';
   renderVerificacao(DADOS.verificacaoDrive);
-  var hist=DADOS.historicoGeral||[];
+  var hist=dedupHistorico(DADOS.historicoGeral||[]);
   var el=document.getElementById('lista-historico');
   if(!hist.length){ el.innerHTML='<p class="obs">Ainda não há envios registrados.</p>'; return; }
   el.innerHTML='<ul class="lista-simples">'+hist.slice(0,30).map(function(h){
