@@ -36,7 +36,7 @@ A frente chama a API JSON do Apps Script. O Apps Script implantado ainda é a v1
 
 ## Pendente
 1. **Redeploy da v3 do Apps Script** (item acima) — precisa do navegador; a autorização do Google já foi concedida, mas se pedir nova autorização, só o Ivan autoriza. Sem ele, a frente fica na tela de bloqueio da senha.
-2. **Ligar o projeto Vercel ao repositório GitHub**: o Ivan já criou o repositório `ivan-3287/ivan-3287-notas-fiscais-retifica` e os arquivos já foram subidos (commit 7dc7913d). Mas o `create_git_project` da Vercel só cria projetos novos — devolveu 409 "Project already exists" ao tentar ligar o projeto existente `notas-fiscais-retifica`. A ligação precisa ser feita no painel da Vercel (navegador): projeto `notas-fiscais-retifica` → Settings → Git → Connect Git Repository → escolher `ivan-3287/ivan-3287-notas-fiscais-retifica`. Depois disso, cada push no `main` dispara deploy sozinho. **Atenção: até a ligação ser feita, push no GitHub NÃO dispara deploy — o deploy atual continua sendo o inline da Vercel.**
+2. **Ligação Vercel–GitHub: RESOLVIDA em 2026-12-23.** O projeto `notas-fiscais-retifica` já está ligado ao repositório `ivan-3287/ivan-3287-notas-fiscais-retifica` (confirmado via conector Vercel) e o push da v3 disparou deploy automático sozinho: `dpl_EkosD9mtiCThuZpJTC3q5YhDCiwZ`, produção, estado READY, do commit 39edc056. Não falta mais nada no painel da Vercel.
 3. **Subir os ícones PNG ao repositório** (ver nota acima): `icons/icon-192.png` e `icons/icon-512.png` — pela web do GitHub, pois o conector não envia arquivos binários.
 4. **Teste de envio**: nenhum e-mail foi enviado. Só testar com e-mail do próprio Ivan e com confirmação dele.
 
