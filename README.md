@@ -18,14 +18,27 @@ Escolha do Ivan: Estilo 1 com um pouco do 3. Só o visual mudou — funções, d
 - Funcionalidades: ver pendentes/enviadas/clientes, detalhes com histórico, Enviar/Reenviar na linha e nos detalhes (com confirmação), upload manual de PDF, cadastrar/editar/excluir cliente (exclusão bloqueada se houver notas vinculadas — erro vem do backend).
 - Arquivos: `index.html`, `manifest.json`, `sw.js`, `icons/icon-192.png`, `icons/icon-512.png`, `api/data.js` e `api/action.js` (proxies same-origin para o Apps Script, para não haver problema de CORS no navegador).
 
-## Dependência crítica — redeploy da Parte 1
-A frente chama a API JSON do Apps Script (`?api=getData` e POST `sendNota/uploadPdf/saveClient/deleteClient`, código v2 em `workspace/notas-fiscais-appscript/src/`). O Apps Script implantado ainda é a v1, que não tem esses endpoints: hoje `/api/data?api=getData` devolve HTML em vez de JSON. **A frente só carrega os dados depois que a v2 for implantada** (Implantar > Gerenciar implantações > Editar > Nova versão, no editor do projeto 1k9Mn8zpfP6EA0u_EsZbxYZWlREniTzlqjg4lK7-9AzWVJLGO1Gt16Fnk). A URL do web app não muda com a nova versão.
+## Dependência crítica — redeploy da v3 (a v2 NUNCA foi implantada)
+A frente chama a API JSON do Apps Script. O Apps Script implantado ainda é a v1, que não tem esses endpoints: hoje `/api/data?api=getData` devolve HTML em vez de JSON. **A frente só funciona depois que a v3 for implantada** (Implantar > Gerenciar implantações > Nova versão, no editor do projeto 1k9Mn8zpfP6EA0u_EsZbxYZWlREniTzlqjg4lK7-9AzWVJLGO1Gt16Fnk). A URL do web app não muda com a nova versão. Código v3 em `workspace/notas-fiscais-appscript/src/` (Code.gs; Index.html continua o da v2).
+
+**Depois do redeploy, a frente bloqueia tudo até a senha ser definida:** na primeira abertura aparece a tela "Definir senha de acesso" — o Ivan cria a senha (mínimo 6 caracteres). Só o hash SHA-256 dela é guardado, numa nova aba "Config" da planilha; a senha em si não fica escrita em nenhum lugar. Depois disso, a senha é pedida a cada abertura (vale só na sessão do navegador; fechar a aba pede de novo). Sem a v3 implantada, a frente mostra a tela "Proteção por senha — aguardando ativação" e não exibe nenhum dado. Para trocar a senha: Ajustes > Senha de acesso (pede a senha atual).
+
+## Novidades da v3 (2026-12-23)
+- **Senha de acesso** (ver acima) — frente e API exigem o hash em cada chamada.
+- **Menu único "Notas Fiscais"** com abas "A Enviar" e "Enviadas" dentro. Menu final: Início, Notas Fiscais, Clientes, Ajustes (celular e computador).
+- **Botão "+" (FAB)** para cadastrar nota manualmente: número, tipo, valor, cliente com busca, PDF opcional. Novas colunas "Valor" e "Data de cadastro" na aba Notas (criadas sem mexer nos dados existentes).
+- **Ver e editar na mesma tela** (nota e cliente): abre para ver, "Editar" libera os campos (número da nota não muda), "Salvar"/"Cancelar".
+- **Prévia do e-mail** antes de enviar (destinatário, assunto, texto e anexo) com Confirmar/Cancelar; botão "Ver PDF" na tela da nota.
+- **Enviar todas as pendentes** (com confirmação, pulando as já enviadas e as sem e-mail, com relatório final); **upload de vários PDFs** com progresso por arquivo.
+- **Ajustes**: verificação do Drive (PDFs na pasta A Enviar ainda não registrados, com última verificação e Não Identificadas), modelo de e-mail editável (assunto e corpo, variáveis {numero} {cliente} {tipo} {valor}), Histórico geral e troca de senha.
+- **Ordenar** (mais recentes, número, cliente) e **filtrar por tipo** (NFS-e/NF-e); busca de cliente nos formulários; máscaras de CNPJ/CPF, telefone e e-mail com validação inline; "atualizado às HH:MM" no topo; **Exportar CSV** em Notas Fiscais; estados de carregando/erro/sem internet e estados vazios com orientação.
+- Layout: menu inferior não cobre conteúdo, tabela só no computador (cartão compacto no celular, nome do cliente em até 2 linhas), busca e filtro empilhados no celular, upload virou botão preto "Escolher PDF", Excluir discreto (texto, não botão). Escala tipográfica única em CSS (`--fs-xs` a `--fs-2xl`).
 
 ## Pendente
-1. **Ligar o projeto Vercel ao repositório GitHub**: o Ivan já criou o repositório `ivan-3287/ivan-3287-notas-fiscais-retifica` e os arquivos já foram subidos (commit 7dc7913d). Mas o `create_git_project` da Vercel só cria projetos novos — devolveu 409 "Project already exists" ao tentar ligar o projeto existente `notas-fiscais-retifica`. A ligação precisa ser feita no painel da Vercel (navegador): projeto `notas-fiscais-retifica` → Settings → Git → Connect Git Repository → escolher `ivan-3287/ivan-3287-notas-fiscais-retifica`. Depois disso, cada push no `main` dispara deploy sozinho.
-2. **Subir os ícones PNG ao repositório** (ver nota acima): `icons/icon-192.png` e `icons/icon-512.png` — pela web do GitHub, pois o conector não envia arquivos binários.
-2. **Redeploy da v2 do Apps Script** (item acima) — precisa do navegador; a autorização do Google já foi concedida, mas se pedir nova autorização, só o Ivan autoriza.
-3. **Teste de envio**: nenhum e-mail foi enviado. Só testar com e-mail do próprio Ivan e com confirmação dele.
+1. **Redeploy da v3 do Apps Script** (item acima) — precisa do navegador; a autorização do Google já foi concedida, mas se pedir nova autorização, só o Ivan autoriza. Sem ele, a frente fica na tela de bloqueio da senha.
+2. **Ligar o projeto Vercel ao repositório GitHub**: o Ivan já criou o repositório `ivan-3287/ivan-3287-notas-fiscais-retifica` e os arquivos já foram subidos (commit 7dc7913d). Mas o `create_git_project` da Vercel só cria projetos novos — devolveu 409 "Project already exists" ao tentar ligar o projeto existente `notas-fiscais-retifica`. A ligação precisa ser feita no painel da Vercel (navegador): projeto `notas-fiscais-retifica` → Settings → Git → Connect Git Repository → escolher `ivan-3287/ivan-3287-notas-fiscais-retifica`. Depois disso, cada push no `main` dispara deploy sozinho. **Atenção: até a ligação ser feita, push no GitHub NÃO dispara deploy — o deploy atual continua sendo o inline da Vercel.**
+3. **Subir os ícones PNG ao repositório** (ver nota acima): `icons/icon-192.png` e `icons/icon-512.png` — pela web do GitHub, pois o conector não envia arquivos binários.
+4. **Teste de envio**: nenhum e-mail foi enviado. Só testar com e-mail do próprio Ivan e com confirmação dele.
 
 ## Verificado em 2026-12-22
 - Deploy Vercel READY; proteção SSO desligada (antes pedia login da Vercel; agora a home devolve 200, manifest.json serve, título correto).

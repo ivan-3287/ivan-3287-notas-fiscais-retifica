@@ -1,10 +1,11 @@
-// Proxy same-origin -> Apps Script (evita CORS no navegador). GET ?api=getData | getNota&numero=335
+// Proxy same-origin -> Apps Script (evita CORS no navegador). GET ?api=getData | getNota&numero=335 | hasSenha | getPdfUrl&numero=335 | getHistorico | verificarDrive
+// Repassa todos os parâmetros da query (api, numero, auth) para o Apps Script.
 var EXEC = 'https://script.google.com/macros/s/AKfycby_ZbM6IGgYQ9xDqBoS7U6rFBZk3I5IJ2mPMpYNveizK8HqpEyNS35ydjQFWaRwV5kO/exec';
 module.exports = async function (req, res) {
   try {
-    var api = (req.query && req.query.api) || 'getData';
-    var url = EXEC + '?api=' + encodeURIComponent(api);
-    if (req.query && req.query.numero) url += '&numero=' + encodeURIComponent(req.query.numero);
+    var params = new URLSearchParams(req.query || {});
+    if (!params.get('api')) params.set('api', 'getData');
+    var url = EXEC + '?' + params.toString();
     var r = await fetch(url, { redirect: 'follow' });
     var text = await r.text();
     res.setHeader('Content-Type', 'application/json');
