@@ -1,5 +1,5 @@
 // Proxy same-origin -> Apps Script doPost (sendNota / uploadPdf / saveClient / deleteClient)
-var EXEC = 'https://script.google.com/macros/s/AKfycby_ZbM6IGgYQ9xDqBoS7U6rFBZk3I5IJ2mPMpYNveizK8HqpEyNS35ydjQFWaRwV5kO/exec';
+var EXEC = 'https://script.google.com/macros/s/AKfycbyzBxa6m4dWflxr8-dasLIIzQAdIndC6q4smRdK1AHPtHu7PIuQ7hwLZ8L4Id_Fws7EuA/exec';
 module.exports = async function (req, res) {
   try {
     var body = req.body || {};
