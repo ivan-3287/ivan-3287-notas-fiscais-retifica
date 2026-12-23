@@ -10,8 +10,11 @@
 
 ## O que é
 Frente instalável (PWA) do sistema Notas Fiscais - Retifica. Preto e branco.
-- Celular (até 768px): menu inferior fixo com ícone + nome (Início, A Enviar, Enviadas, Clientes), botões com altura mínima 48px, detalhes em tela cheia.
-- Computador (a partir de 1024px): menu lateral fixo à esquerda, tabelas (número, cliente, tipo, status, data, ações), busca e filtro por cliente.
+- Celular (até 768px): menu inferior fixo com ícone + nome (Início, A Enviar, Enviadas, Clientes), botões com altura mínima 48px, detalhes em tela cheia, listas como cartões (não tabela de ERP).
+- Computador (a partir de 1024px): portal web moderno — menu lateral fino e recolhível (item ativo preto com texto branco), cabeçalho limpo com busca no topo, tabelas leves com linhas finas, botões pretos fortes com cantos de 10px, cor só para status.
+
+## Redesign 2026-12-22 (Estilo 1 Portal Limpo + toque do Estilo 3)
+Escolha do Ivan: Estilo 1 com um pouco do 3. Só o visual mudou — funções, dados e backend são os mesmos. Cache do service worker subiu para `nf-retifica-v2` para a nova versão chegar a quem já instalou.
 - Funcionalidades: ver pendentes/enviadas/clientes, detalhes com histórico, Enviar/Reenviar na linha e nos detalhes (com confirmação), upload manual de PDF, cadastrar/editar/excluir cliente (exclusão bloqueada se houver notas vinculadas — erro vem do backend).
 - Arquivos: `index.html`, `manifest.json`, `sw.js`, `icons/icon-192.png`, `icons/icon-512.png`, `api/data.js` e `api/action.js` (proxies same-origin para o Apps Script, para não haver problema de CORS no navegador).
 

@@ -10,45 +10,47 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  :root{--ink:#111;--mut:#666;--line:#e5e5e5}
-  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink);font-size:15px}
-  header.top{border-bottom:1px solid var(--ink);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline}
-  header.top h1{font-size:19px}
+  :root{--ink:#111;--mut:#6b6b6b;--line:#e8e8e8;--bg:#fbfbfb;--radius:12px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  header.top{border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;background:#fff}
+  header.top h1{font-size:19px;letter-spacing:-.01em}
   header.top span{font-size:12px;color:var(--mut)}
+  .topbar{display:none}
   .layout{display:flex}
   aside.side{display:none}
-  main{flex:1;max-width:960px;margin:0 auto;padding:16px 16px 96px;width:100%}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-  .card{border:1px solid var(--ink);padding:14px;text-align:center}
-  .card b{display:block;font-size:28px;margin-top:4px}
+  main{flex:1;max-width:1020px;margin:0 auto;padding:16px 16px 96px;width:100%}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:16px 12px;text-align:left}
+  .card b{display:block;font-size:30px;margin-top:2px;letter-spacing:-.02em;font-weight:700}
   .card span{font-size:12px;color:var(--mut)}
-  h2{font-size:17px;margin:16px 0 10px}
+  h2{font-size:18px;margin:16px 0 10px;letter-spacing:-.01em}
   p.obs{color:var(--mut);font-size:13px;margin:6px 0 14px}
-  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px}
-  .btn.sec{background:#fff;color:var(--ink)}
-  .btn.peq{padding:8px 12px;font-size:13px;min-height:40px;white-space:nowrap}
+  .btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;padding:12px 20px;font-size:15px;font-weight:600;cursor:pointer;min-height:48px}
+  .btn.sec{background:#fff;color:var(--ink);border-color:#dcdcdc}
+  .btn.peq{padding:8px 14px;font-size:13px;min-height:40px;white-space:nowrap;border-radius:999px}
   .btn:disabled{opacity:.4}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid var(--ink);padding:11px;font-size:15px;font-family:inherit}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:middle}
-  th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .toolbar input,.toolbar select{flex:1;min-width:140px;border:1px solid #dcdcdc;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff}
+  .toolbar input:focus,.toolbar select:focus{outline:2px solid var(--ink);outline-offset:1px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th,td{border-bottom:1px solid var(--line);padding:13px 10px;text-align:left;vertical-align:middle}
+  th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
   .linha{cursor:pointer}
-  .linha:hover{background:#f7f7f7}
-  .etiqueta{font-size:12px;border:1px solid var(--ink);padding:2px 8px;white-space:nowrap}
+  .linha:hover{background:#fafafa}
+  .etiqueta{font-size:12px;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
   .etiqueta.enviada{background:var(--ink);color:#fff}
   .vazio{color:#777;padding:28px 0;text-align:center}
   .n{font-weight:700}
   .c{color:var(--mut);font-size:13px}
-  #msg{padding:12px;border:1px solid var(--ink);margin-bottom:14px;display:none}
+  #msg{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px;display:none}
   #msg.erro{border-color:#b00;color:#b00}
-  nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ink);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-  nav.bottom button{flex:1;background:#fff;border:none;padding:9px 2px 8px;font-size:11px;cursor:pointer;color:var(--ink);min-height:56px}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  nav.bottom button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11px;cursor:pointer;color:var(--mut);min-height:58px}
   nav.bottom button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
-  nav.bottom button.ativo{font-weight:700}
+  nav.bottom button.ativo{font-weight:700;color:var(--ink)}
   nav.bottom button.ativo svg{stroke-width:2.4}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto;z-index:30}
-  .modal .caixa{background:#fff;width:100%;max-width:560px;padding:20px}
+  .modal .caixa{background:#fff;width:100%;max-width:560px;padding:20px;border-radius:16px}
   .modal h3{font-size:18px;margin-bottom:12px}
   .modal dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
   .modal dt{color:var(--mut)}
@@ -56,28 +58,52 @@
   .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .campo{margin-bottom:12px}
   .campo label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-  .campo input,.campo textarea{width:100%;border:1px solid var(--ink);padding:11px;font-size:15px;font-family:inherit}
+  .campo input,.campo textarea{width:100%;border:1px solid #dcdcdc;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff}
   #install{width:100%;margin-top:14px}
+  input[type=file]{width:100%;border:1px dashed #dcdcdc;border-radius:10px;padding:12px;background:#fff}
   @media (max-width:768px){
     .cards{grid-template-columns:repeat(3,1fr);gap:8px}
-    .card{padding:10px 4px}
+    .card{padding:12px 8px}
     .card b{font-size:24px}
-    table .col-tipo,table .col-data{display:none}
+    /* Listas como cartões de aplicativo, não como tabela de ERP */
+    #lista-pend table,#lista-env table,#lista-cli table{display:block;background:transparent}
+    #lista-pend thead,#lista-env thead{display:none}
+    #lista-pend tbody,#lista-env tbody{display:block}
+    #lista-pend tr.linha,#lista-env tr.linha{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:10px}
+    #lista-pend td,#lista-env td{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:none;padding:7px 0}
+    #lista-pend td:nth-child(2),#lista-env td:nth-child(2){color:var(--mut);font-size:13px}
+    #lista-pend td:nth-child(3),#lista-pend td:nth-child(5),#lista-env td:nth-child(3),#lista-env td:nth-child(5){display:none}
+    #lista-pend td:last-child,#lista-env td:last-child{justify-content:flex-end}
     .modal{align-items:stretch;padding:0}
-    .modal .caixa{max-width:none;min-height:100%}
+    .modal .caixa{max-width:none;min-height:100%;border-radius:0}
   }
   @media (min-width:1024px){
     header.top{display:none}
-    aside.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:230px;border-right:1px solid var(--ink);padding:20px 0;background:#fff;z-index:10}
-    aside.side .logo{padding:0 20px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
-    aside.side .logo b{display:block;font-size:18px}
+    .topbar{display:flex;align-items:center;gap:16px;position:sticky;top:0;background:rgba(251,251,251,.92);padding:18px 28px 14px;z-index:5}
+    .topbar h2{margin:0;font-size:20px}
+    .topbar input{flex:1;max-width:420px;border:1px solid #dcdcdc;border-radius:999px;padding:10px 16px;font-size:14px;font-family:inherit;background:#fff}
+    .topbar input:focus{outline:2px solid var(--ink);outline-offset:1px}
+    .topbar span{font-size:13px;color:var(--mut);margin-left:auto;white-space:nowrap}
+    aside.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:232px;border-right:1px solid var(--line);padding:18px 12px;background:#fff;z-index:10}
+    aside.side .logo{padding:2px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    aside.side .logo .marca{width:36px;height:36px;flex:none;background:var(--ink);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+    aside.side .logo b{display:block;font-size:16px;line-height:1.2}
     aside.side .logo span{font-size:12px;color:var(--mut)}
-    aside.side button{display:flex;align-items:center;gap:12px;background:#fff;border:none;border-left:3px solid transparent;padding:13px 20px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left;width:100%}
+    aside.side button{display:flex;align-items:center;gap:12px;background:none;border:none;border-radius:10px;padding:12px 12px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left;width:100%;margin-bottom:2px}
     aside.side button svg{width:20px;height:20px;flex:none}
-    aside.side button.ativo{font-weight:700;border-left-color:var(--ink);background:#f7f7f7}
+    aside.side button:hover{background:#f5f5f5}
+    aside.side button.ativo{font-weight:700;background:var(--ink);color:#fff}
+    aside.side button.ativo svg{stroke:#fff}
+    aside.side .recolher{margin-top:auto}
+    body.colapsado aside.side{width:72px;padding:18px 10px}
+    body.colapsado aside.side .logo b,body.colapsado aside.side .logo span,body.colapsado aside.side button span{display:none}
+    body.colapsado aside.side .logo{justify-content:center;padding:2px 0 16px}
+    body.colapsado aside.side button{justify-content:center;padding:12px 0}
+    body.colapsado .layout{margin-left:72px}
     nav.bottom{display:none}
-    .layout{margin-left:230px}
-    main{padding:24px 28px 40px}
+    .layout{margin-left:232px}
+    main{padding:8px 28px 40px}
+    #aba-inicio .cards{margin-top:4px}
   }
 </style>
 </head>
@@ -85,13 +111,15 @@
 <header class="top"><h1>Notas Fiscais</h1><span>Retifica A Solução</span></header>
 <div class="layout">
   <aside class="side">
-    <div class="logo"><b>Notas Fiscais</b><span>Retifica A Solução</span></div>
-    <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
-    <button data-aba="enviar" onclick="mostrar('enviar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>A Enviar</button>
-    <button data-aba="enviadas" onclick="mostrar('enviadas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>Enviadas</button>
-    <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
+    <div class="logo"><div class="marca">NF</div><div><b>Notas Fiscais</b><span>Retifica A Solução</span></div></div>
+    <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Início</span></button>
+    <button data-aba="enviar" onclick="mostrar('enviar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>A Enviar</span></button>
+    <button data-aba="enviadas" onclick="mostrar('enviadas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg><span>Enviadas</span></button>
+    <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Clientes</span></button>
+    <button class="recolher" onclick="document.body.classList.toggle('colapsado')" title="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg><span>Recolher</span></button>
   </aside>
   <main>
+    <div class="topbar"><h2 id="titulo-tela">Início</h2><input id="busca-topo" type="search" placeholder="Buscar por número ou cliente…" oninput="buscaTopo(this.value)"><span>Retifica A Solução</span></div>
     <div id="msg"></div>
     <section id="aba-inicio">
       <div class="cards">
@@ -197,7 +225,14 @@ function renderClientes(){
 function mostrar(aba,btn){
   ['inicio','enviar','enviadas','clientes'].forEach(function(a){document.getElementById('aba-'+a).style.display=a===aba?'block':'none';});
   document.querySelectorAll('[data-aba]').forEach(function(b){ b.classList.toggle('ativo', b.getAttribute('data-aba')===aba); });
+  var titulos={inicio:'Início',enviar:'A Enviar',enviadas:'Enviadas',clientes:'Clientes'};
+  var t=document.getElementById('titulo-tela'); if(t) t.textContent=titulos[aba]||'Notas Fiscais';
   window.scrollTo(0,0);
+}
+function buscaTopo(v){
+  var p=document.getElementById('busca-pend'); if(p) p.value=v;
+  var e=document.getElementById('busca-env'); if(e) e.value=v;
+  renderListas();
 }
 function detalhe(numero){
   var n=null; DADOS.pendentes.concat(DADOS.enviadas).forEach(function(x){if(x.numero===String(numero))n=x;});
