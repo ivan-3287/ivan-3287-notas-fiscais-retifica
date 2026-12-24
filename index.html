@@ -670,6 +670,31 @@
     .filter-surface::-webkit-scrollbar{display:none}
   }
 
+
+  /* Importação e instalação agrupadas nos Ajustes. */
+  .import-panel{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;background:var(--soft);border-radius:14px;margin:16px 0}
+  .import-symbol{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:var(--mut);border:1px solid var(--line);border-radius:12px;flex:none}
+  .import-symbol svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .import-copy{flex:1;min-width:0}
+  .import-copy strong{display:block;font-weight:600;font-size:15px}
+  .import-copy small{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin-top:2px}
+  .import-panel .btn{flex:none}
+  .import-instructions{border-top:1px solid var(--line2);padding-top:14px;margin:16px 0}
+  .import-instructions strong{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .import-instructions p{margin-bottom:8px}
+  .import-instructions code{font:inherit;font-size:13px;color:var(--mut);background:var(--soft);padding:8px 10px;border-radius:8px;display:inline-block;overflow-wrap:anywhere}
+  #lista-upload:not(:empty){border-top:1px solid var(--line);margin-top:20px}
+  .install-panel{display:flex;align-items:center;gap:14px;margin:16px 0}
+  .install-panel .import-symbol{background:var(--soft);border:0}
+  #install{width:auto;margin:0}
+  @media (max-width:1023px){
+    .import-panel{padding:14px;gap:12px}
+    .import-panel .btn,#install{width:100%}
+    .import-panel .btn{margin-top:4px}
+    .import-copy strong{font-size:15px}
+    .import-instructions{margin-top:22px}
+  }
+
 </style>
 </head>
 <body>
@@ -745,13 +770,7 @@
         <div>
           <h2>Notas pendentes</h2>
           <div id="proximas"></div>
-          <div class="upload-area"><h2>Upload de PDF</h2>
-          <p class="obs">Salve o arquivo como “número - cliente - tipo.pdf” (ex.: 335 - TGL - NFS-e.pdf). Dá para escolher vários PDFs de uma vez.</p>
-          <input type="file" id="pdf" accept="application/pdf" multiple class="oculto" onchange="uploadMultiplo()">
-          <button class="btn" onclick="document.getElementById('pdf').click()">Escolher PDF</button>
-          <div id="lista-upload" style="margin-top:10px"></div>
-          <button id="install" class="btn sec" style="display:none" onclick="instalar()">Instalar aplicativo</button>
-          <p class="obs">O envio é controlado pela planilha: uma nota já enviada só é mandada de novo pelo botão Reenviar.</p></div>
+
         </div>
         <div class="side-stack">
           <div>
@@ -815,8 +834,10 @@
       <div class="settings-index">
         <div class="settings-label">Aplicativo</div>
         <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-drive','Google Drive')"><span class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 17V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg></span><span class="setting-text"><strong>Integração com Google Drive</strong><small>Verificar documentos e sincronização</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-importar','Importar PDFs')"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-7m-3 3 3-3 3 3"/></svg></span><span class="setting-text"><strong>Importar PDFs</strong><small>Adicionar uma ou várias notas fiscais</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-email','Modelo de e-mail')"><span class="setting-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="setting-text"><strong>Modelo de e-mail</strong><small>Assunto e mensagem padrão</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-historico','Histórico de envios')"><span class="setting-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="setting-text"><strong>Histórico de envios</strong><small>Consultar envios e reenvios</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-instalar','Instalar aplicativo')"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-3-3 3 3 3-3M10 18h4"/></svg></span><span class="setting-text"><strong>Instalar aplicativo</strong><small>Adicionar à tela inicial do dispositivo</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         <div class="settings-label settings-group">Segurança</div>
         <button class="settings-row" type="button" onclick="abrirAjusteMobile(SENHA_DISPONIVEL?'secao-senha':'aviso-senha-v2','Senha de acesso')"><span class="setting-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><span class="setting-text"><strong>Senha de acesso</strong><small>Proteção do aplicativo</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         <button id="setting-sessao" class="settings-row" type="button" hidden onclick="abrirAjusteMobile('secao-sessao','Sessão')"><span class="setting-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg></span><span class="setting-text"><strong>Sessão</strong><small>Gerenciar acesso</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -831,6 +852,19 @@
         <div id="verif-resultado" style="margin-top:10px"></div>
       </div>
 
+      <div class="secao-ajuste" id="ajuste-importar">
+        <h3>Importar PDFs</h3>
+        <p>Adicione uma ou várias notas fiscais de uma vez.</p>
+        <div class="import-panel">
+          <span class="import-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-7m-3 3 3-3 3 3"/></svg></span>
+          <div class="import-copy"><strong>Arquivos PDF</strong><small>Selecione os documentos que deseja importar.</small></div>
+          <input type="file" id="pdf" accept="application/pdf" multiple class="oculto" onchange="uploadMultiplo()">
+          <button class="btn" type="button" onclick="document.getElementById('pdf').click()">Selecionar PDFs</button>
+        </div>
+        <div class="import-instructions"><strong>Como nomear os arquivos</strong><p>Use o formato número - cliente - tipo.pdf.</p><code>335 - TGL - NFS-e.pdf</code></div>
+        <div id="lista-upload" aria-live="polite"></div>
+      </div>
+
       <div class="secao-ajuste" id="ajuste-email">
         <h3>Modelo de e-mail</h3>
         <p>Assunto, mensagem e variáveis disponíveis. As variáveis são trocadas pelos dados de cada nota no envio. Clique numa variável para inseri-la no texto do e-mail.</p>
@@ -842,8 +876,18 @@
 
       <div class="secao-ajuste" id="ajuste-historico">
         <h3>Histórico de envios</h3>
-        <p>Registros de envios e reenvios, do mais recente ao mais antigo.</p>
+        <p>Registros de envios e reenvios, do mais recente ao mais antigo. Uma nota já enviada só é enviada novamente pelo botão Reenviar.</p>
         <div id="lista-historico"></div>
+      </div>
+
+      <div class="secao-ajuste" id="ajuste-instalar">
+        <h3>Instalar aplicativo</h3>
+        <div class="install-panel">
+          <span class="import-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-3-3 3 3 3-3M10 18h4"/></svg></span>
+          <div class="import-copy"><strong>Notas Fiscais</strong><small>Abra o aplicativo direto pela tela inicial do dispositivo.</small></div>
+        </div>
+        <p id="install-info">Se a instalação não aparecer automaticamente, abra o menu do navegador e procure por “Instalar aplicativo” ou “Adicionar à tela inicial”.</p>
+        <div class="acoes"><button id="install" class="btn" style="display:none" type="button" onclick="instalar()">Instalar aplicativo</button></div>
       </div>
 
       <div class="secao-ajuste" id="aviso-senha-v2">
@@ -970,10 +1014,17 @@ function dedupHistorico(h){
 var SENHA_DISPONIVEL=false; /* true só quando a API confirma hasSenha (v3 implantada) */
 var ABA='inicio', ABA_NOTAS='pendentes', NOTA_EDITANDO=null, CLIENTE_MODO=null;
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; var b=document.getElementById('install'); if(b) b.style.display='block'; });
+function atualizarInstalacao(disponivel,instalado){
+  var b=document.getElementById('install'),info=document.getElementById('install-info');
+  if(b) b.style.display=disponivel&&!instalado?'block':'none';
+  if(info) info.textContent=instalado?'Você já está usando o aplicativo instalado.':disponivel?'Toque no botão abaixo para instalar no seu dispositivo.':'Se a instalação não aparecer automaticamente, abra o menu do navegador e procure por “Instalar aplicativo” ou “Adicionar à tela inicial”.';
+}
+if(window.matchMedia('(display-mode:standalone)').matches||navigator.standalone===true) atualizarInstalacao(false,true);
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; atualizarInstalacao(true,false); });
+window.addEventListener('appinstalled',function(){deferredPrompt=null;atualizarInstalacao(false,true);});
 window.addEventListener('offline', function(){ estado('erro','Sem internet. Verifique a conexão e toque em Tentar novamente.',true); });
 window.addEventListener('online', function(){ if(DADOS) carregar(); else boot(); });
-function instalar(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; document.getElementById('install').style.display='none'; } }
+function instalar(){ if(deferredPrompt){ var prompt=deferredPrompt; deferredPrompt=null; prompt.prompt(); atualizarInstalacao(false,false); if(prompt.userChoice) prompt.userChoice.then(function(r){if(r.outcome==='accepted') atualizarInstalacao(false,true);}); } }
 
 /* ---------- API (o hash da senha acompanha cada chamada, depois do login) ---------- */
 function apiGet(q){
