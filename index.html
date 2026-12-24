@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Notas Fiscais - Retifica</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
@@ -20,7 +20,7 @@
     --r:12px;--ease:cubic-bezier(.22,1,.36,1);
     --fs-xs:12px;--fs-sm:13px;--fs-base:14px;--fs-lg:15px;--fs-xl:20px;--fs-2xl:22px;--fs-metrica:28px;
   }
-  body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-base);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs-base);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   /* ----- Cabeçalho de portal (mobile) ----- */
   header.top{border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--surface);position:sticky;top:0;z-index:10}
@@ -248,6 +248,453 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
   }
+
+  /* Refinamento visual: hierarquia, ritmo e adaptações responsivas. */
+  main{min-width:0;padding-top:24px;padding-bottom:88px}
+  #titulo-pagina{margin:0 0 20px;line-height:1.25}
+  h2,h3{font-size:16px}
+  .metricas{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
+  .metrica{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding-right:16px}
+  .metrica+.metrica{padding-left:16px}
+  .metrica span{min-height:2.7em;line-height:1.35}
+  .metrica b{font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+  #c-valor{font-size:clamp(19px,2vw,28px);letter-spacing:-.04em}
+  .grid-inicio{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px}
+  .upload-area{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+  .upload-area h2{margin-bottom:8px}
+  .rowline .chip{border:0;padding:0;background:none;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+  .rowline .quem b{overflow-wrap:anywhere}
+  .rowline .valor{font-variant-numeric:tabular-nums}
+  .btn,.btn.peq{height:40px;min-height:40px;border-radius:8px}
+  .toolbar input,.toolbar select{min-width:0}
+  .toolbar-notas{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+  .toolbar-notas input,.toolbar-notas select{width:100%}
+  .toolbar.filtros-2{gap:12px}
+  .abas button.ativo,.n{font-weight:600}
+  .acoes-notas{align-items:center}
+  .acoes-notas .btn.sec{background:transparent;border-color:transparent;color:var(--ink2)}
+  .acoes-notas .btn.sec:hover{background:var(--soft);border-color:var(--line)}
+  nav.bottom button svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  nav.bottom button.ativo{font-weight:600;color:#72583C}
+  .modal h3{font-size:16px}
+  .modal-head{align-items:center;margin-bottom:12px}
+  .modal-head h3{font-size:18px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+  .modal-head .icon-btn{width:40px;height:40px}
+  .info .valor{overflow-wrap:anywhere}
+  .campo input,.campo textarea,.campo select{min-width:0;color:var(--ink)}
+  .campo input:not([type=file]),.campo select{height:40px;min-height:40px;padding:0 12px}
+  .previa{border-radius:8px;padding:0 16px;background:var(--surface)}
+  .previa .rotulo{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;margin-top:12px;margin-bottom:4px}
+  .previa .valor{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+  .previa .valor:last-child{border-bottom:0}
+  .secao-ajuste{padding:20px}
+  .secao-ajuste h3{font-size:16px}
+  .tela-acesso .marca{font-size:20px}
+  @media (max-width:768px){
+    main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+    .metricas{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+    #c-valor{font-size:clamp(18px,5.5vw,24px)}
+    .grid-inicio{grid-template-columns:minmax(0,1fr);gap:24px}
+    .side-stack{gap:24px}
+    .rowline{gap:8px}
+    .btn,.btn.peq{height:44px;min-height:44px}
+    .icon-btn,.modal-head .icon-btn{width:44px;height:44px}
+    .toolbar{flex-direction:row;flex-wrap:wrap;align-items:center}
+    .toolbar input,.toolbar select{width:auto;min-width:0;min-height:44px}
+    .toolbar-notas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .toolbar-notas input,.toolbar-notas select{width:100%}
+    .toolbar-notas #busca-notas,.toolbar-notas #ordem-notas{grid-column:1/-1}
+    .toolbar.filtros-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .filtro-data{flex-direction:column;align-items:stretch;gap:4px;min-width:0;width:100%}
+    .filtro-data input{width:100%;min-width:0;padding:0 8px}
+    .contagem{margin-left:0;justify-self:end}
+    .acoes{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .acoes .btn{flex:1 1 auto;min-width:0;width:auto;white-space:normal;text-align:center}
+    .acoes-notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .acoes-notas .btn:first-child{grid-column:1/-1}
+    .acoes-notas .btn.sec{width:100%;padding:0 6px;border-color:var(--line)}
+    #lista-notas tr.linha{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"cliente cliente cliente acoes" "tipo numero emissao acoes" "status status valor valor";padding:14px 0;column-gap:6px;row-gap:4px;align-items:center}
+    #lista-notas td:nth-child(1){font-size:12px;color:var(--mut);font-weight:400;white-space:nowrap}
+    #lista-notas td:nth-child(1)::before{content:"nº "}
+    #lista-notas td:nth-child(2){color:var(--ink);font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+    #lista-notas td:nth-child(3){font-size:12px;color:var(--mut);padding-left:0;white-space:nowrap}
+    #lista-notas td:nth-child(6){text-align:left;min-width:0;overflow-wrap:anywhere}
+    #lista-notas td:nth-child(6):not(:empty)::before{content:"· "}
+    #lista-notas .etiqueta{background:none;padding:0;color:var(--mut)}
+    #lista-cli tr.linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+    #lista-cli td:nth-child(1),#lista-cli td:nth-child(2),#lista-cli td:nth-child(4){min-width:0;overflow-wrap:anywhere}
+    .campo input:not([type=file]),.campo select{height:44px;min-height:44px}
+    .modal-head{top:-20px;padding:12px 0;margin-top:-8px}
+    .modal table{display:block;max-width:100%;overflow-x:auto}
+    .modal table td{overflow-wrap:anywhere}
+    .secao-ajuste{padding:16px}
+  }
+  @media (min-width:769px) and (max-width:1023px){
+    .toolbar-notas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #lista-notas,#lista-cli{overflow-x:auto}
+    #lista-notas table{min-width:760px}
+  }
+  @media (min-width:1024px){
+    main{padding:32px 40px 48px}
+    #lista-notas,#lista-cli{overflow-x:auto}
+  }
+
+
+  /* Duas apresentações, uma única fonte de dados e de ações. */
+  .mobile-list,.mobile-label,.filter-trigger,.filter-head,.filter-footer,.filter-backdrop{display:none}
+  .notas-controls{display:grid;grid-template-columns:minmax(180px,1.15fr) minmax(0,3fr);gap:12px;align-items:start;margin-bottom:16px}
+  .notas-search-row,.clientes-controls{display:flex;align-items:center;gap:8px;min-width:0}
+  .search-field{position:relative;flex:1;min-width:0}
+  .search-field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mut);stroke-width:1.7;fill:none;stroke-linecap:round;pointer-events:none}
+  .search-field input{display:block;min-width:0;width:100%;height:40px;padding:0 12px 0 38px;border:1px solid var(--border);background:var(--surface);border-radius:8px;font:inherit;color:var(--ink)}
+  .search-field input:focus-visible{outline:2px solid rgba(139,115,85,.45);outline-offset:1px}
+  .filter-surface{min-width:0}
+  .filter-field{min-width:0}
+  .filter-field label{display:none}
+  .filter-field select{width:100%;min-width:0}
+  .filter-surface .toolbar-notas{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 8px}
+  .filter-surface .filtros-2{margin:0;gap:8px}
+  .filter-surface .filtro-data{min-width:0;flex:1}
+  .filter-surface .filtro-data input{min-width:0;width:100%;flex:1}
+  .acoes-notas .contagem{margin:0 auto 0 0}
+  .desktop-list{min-width:0}
+  .desktop-list table{background:var(--surface)}
+  .desktop-list th:first-child,.desktop-list td:first-child{padding-left:16px}
+  .desktop-list th:last-child,.desktop-list td:last-child{padding-right:16px}
+  .desktop-list td{overflow-wrap:anywhere}
+  .modal{align-items:center}
+  .modal .caixa{max-height:calc(100dvh - 32px);overflow:auto}
+  .modal-head h3{margin:0}
+  .btn:focus-visible,.mobile-row-main:focus-visible,nav button:focus-visible{outline:2px solid rgba(139,115,85,.55);outline-offset:2px}
+  @media (min-width:1024px){
+    .acoes-notas{margin-bottom:16px}
+    .desktop-list{border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+    .desktop-list table{border-radius:10px}
+    .desktop-list tbody tr:last-child td{border-bottom:0}
+    .desktop-list th{white-space:nowrap;font-weight:600}
+    #lista-notas,#lista-cli{overflow:visible}
+    .clientes-controls{justify-content:space-between}
+    .clientes-controls .search-field{max-width:400px}
+  }
+  @media (max-width:1023px){
+    html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+    body{min-height:100dvh;background:var(--surface);overscroll-behavior-y:none}
+    body.modal-aberto,body.filter-aberto{overflow:hidden}
+    header.top{position:fixed;inset:0 0 auto;z-index:20;min-height:calc(56px + env(safe-area-inset-top));padding:calc(env(safe-area-inset-top) + 6px) 16px 6px;background:rgba(255,255,255,.96);backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);gap:8px}
+    .mobile-title-group{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .mobile-brand{flex:none;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+    .mobile-title-text{min-width:0}
+    #titulo-mobile{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.015em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #atualizado-topo{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mobile-add:not([hidden]){display:flex;width:44px;height:44px;color:#72583C}
+    .mobile-add[hidden]{display:none}
+    .mobile-add svg{width:24px;height:24px;stroke-width:1.8}
+    #titulo-pagina{display:none}
+    main{max-width:720px;padding:calc(72px + env(safe-area-inset-top)) 20px calc(82px + env(safe-area-inset-bottom));min-height:100dvh;background:var(--surface)}
+    nav.bottom{z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:4px 8px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+    nav.bottom button{min-height:52px;display:flex;flex-flow:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;border-radius:9px;font-size:11px;line-height:1}
+    nav.bottom button svg{margin:0;width:22px;height:22px;stroke-width:1.7}
+    nav.bottom button.ativo svg{stroke-width:2}
+    button,a,nav{-webkit-tap-highlight-color:transparent}
+    .btn,.icon-btn,nav.bottom button,.mobile-row-main{transition:transform .14s var(--ease),opacity .14s var(--ease),background .14s var(--ease)}
+    .btn:active,.icon-btn:active,nav.bottom button:active{transform:scale(.97);opacity:.85}
+    .mobile-row-main:active{background:var(--soft)}
+    .desktop-list,.desktop-primary,.desktop-label{display:none!important}
+    .mobile-label{display:inline}
+    .mobile-list{display:block}
+    .mobile-list-item{display:flex;position:relative;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:2px 0;min-width:0}
+    .mobile-list-item:last-child{border-bottom:0}
+    .mobile-row-main{background:none;border:0;text-align:left;font:inherit;color:var(--ink);padding:13px 0;min-width:0;flex:1;cursor:pointer;display:block;min-height:64px}
+    .mobile-row-title{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+    .mobile-row-meta{display:block;margin-top:4px;color:var(--mut);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+    .mobile-row-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:8px}
+    .mobile-status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+    .mobile-status .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+    .mobile-status.enviada .dot{background:var(--green)}
+    .mobile-value{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .mobile-row-actions{display:flex;flex:none;align-items:center;gap:0}
+    .mobile-row-actions .icon-btn{width:44px;height:44px;color:var(--ink2)}
+    .mobile-row-actions .icon-btn svg{width:20px;height:20px}
+    .mobile-row-actions .icon-btn.perigo{color:var(--mut)}
+    .mobile-row-chevron{width:20px;height:20px;stroke:var(--faint);fill:none;stroke-width:1.7;flex:none}
+    #lista-notas,#lista-cli{overflow:visible}
+    .metricas{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0;margin:4px 0 24px}
+    .metrica:nth-child(3){border-left:0;padding-left:0}
+    .grid-inicio{grid-template-columns:1fr;gap:24px}
+    .side-stack{gap:24px}
+    .notas-controls{display:block;margin:0 0 10px}
+    .notas-search-row{display:flex;gap:8px}
+    .search-field input{height:44px;font-size:16px;background:var(--soft);border:1px solid var(--line)}
+    .filter-trigger{display:flex;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+    .filter-indicator:not([hidden]){position:absolute;top:3px;right:3px;min-width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:600;color:white;background:#72583C;display:grid;place-items:center}
+    .filter-panel{display:none;position:fixed;inset:0;z-index:60;align-items:flex-end;justify-content:center}
+    .filter-panel.aberto{display:flex}
+    .filter-backdrop{display:block;position:absolute;inset:0;background:rgba(34,36,32,.4)}
+    .filter-surface{position:relative;width:100%;max-width:720px;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);overflow:auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -14px 40px rgba(34,36,32,.15);animation:sheetIn .2s var(--ease)}
+    .filter-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .filter-head h2{font-size:18px;margin:0}
+    .filter-head .icon-btn{width:44px;height:44px}
+    .filter-surface .toolbar-notas{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+    .filter-field label,.filter-surface .filtro-data label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+    .filter-field select,.filter-surface .filtro-data input{height:44px;min-height:44px;width:100%;font-size:16px}
+    .filter-surface .filtros-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    .filter-surface .filtro-data{display:block;min-width:0}
+    .filter-clear-desktop{display:none!important}
+    .filter-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+    .filter-footer .btn{flex:1;height:44px;min-height:44px}
+    .acoes-notas{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin:0 0 8px}
+    .acoes-notas .contagem{font-size:12px;flex:1;min-width:0;white-space:normal;line-height:1.2;margin:0}
+    .acoes-notas .btn.sec{font-size:12px;height:44px;min-height:44px;flex:none;width:auto;padding:0 6px;border:0;color:#72583C}
+    .abas{margin-bottom:12px;gap:16px}
+    .abas button{flex:1;padding:11px 4px;font-size:14px;border-bottom-width:2px;min-height:44px}
+    .abas button.ativo{color:#72583C;border-bottom-color:#72583C}
+    .clientes-controls{margin:0 0 8px}
+    .modal{align-items:flex-end;padding:0;overflow:hidden;z-index:55}
+    .modal .caixa{width:100%;max-width:720px;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);overflow:auto;padding:12px 20px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -14px 40px rgba(34,36,32,.15);animation:sheetIn .2s var(--ease)}
+    .modal-head{position:sticky;top:-12px;margin:-12px -20px 12px;padding:12px 20px 8px;background:var(--surface);border-bottom:1px solid var(--line2);z-index:2}
+    .modal-head .icon-btn{width:44px;height:44px}
+    .modal .campo input:not([type=file]),.modal .campo select,.tela-acesso .campo input{height:44px;min-height:44px;font-size:16px}
+    .campo textarea{font-size:16px}
+    .modal>.caixa>.acoes:last-child{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--surface);margin:16px -20px calc(-20px - env(safe-area-inset-bottom));padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:1;display:flex;flex-wrap:wrap}
+    .modal>.caixa>.acoes:last-child .btn{height:auto;min-height:44px;flex:1 1 auto}
+    .secao-ajuste{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 24px;margin-bottom:24px}
+    .secao-ajuste:last-child{border-bottom:0}
+    .secao-ajuste h3{font-size:16px}
+    .tela-acesso{min-height:100dvh;background:var(--surface);padding:24px}
+    .tela-acesso .caixa{border:0;box-shadow:none;padding:24px 0;border-radius:0}
+  }
+  @media (prefers-reduced-motion:reduce){.modal .caixa,.filter-surface{animation:none}}
+  @media (max-width:1023px){.desktop-home-list{display:none}.row-leading{font-size:14px;font-weight:600}}
+  @keyframes sheetIn{from{transform:translateY(18px);opacity:.75}to{transform:translateY(0);opacity:1}}
+
+
+  /* Linguagem visual da revisão: neutra, branca e consistente com RH Connect. */
+  :root{
+    --bg:#FFFFFF;--surface:#FFFFFF;--ink:#171717;--ink2:#333333;--mut:#707074;--faint:#B4B4B7;
+    --line:#E7E7E9;--line2:#F0F0F1;--soft:#F3F3F4;--soft2:#EDEDEE;--border:#E3E3E5;
+    --accent:#171717;--nf-safe-top:env(safe-area-inset-top,0px);--nf-safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .settings-index,.mobile-section-heading,.mobile-list-heading,.mobile-menu,.mobile-client-remove{display:none}
+  .mobile-updated{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  [hidden]{display:none!important}
+  .btn{font-weight:600;border-radius:10px}
+  .search-field input,.campo input,.campo select,.campo textarea{border-radius:10px}
+  .search-field input:focus-visible,.campo :is(input,select,textarea):focus-visible,.toolbar :is(input,select):focus-visible{outline:2px solid #919196;outline-offset:2px}
+  .icon-btn:focus-visible,.btn:focus-visible,.mobile-row-main:focus-visible,.settings-row:focus-visible,nav button:focus-visible{outline:2px solid #919196;outline-offset:2px}
+  .desktop-list table{background:var(--surface)}
+  .desktop-list thead th{background:#F6F6F7;color:#606064;letter-spacing:.035em}
+  .desktop-list td{padding-top:12px;padding-bottom:12px}
+  .desktop-list td .nome-2linhas{font-weight:500}
+  @media (display-mode:standalone){
+    :root{--nf-safe-top:max(env(safe-area-inset-top,0px),24px);--nf-safe-bottom:max(env(safe-area-inset-bottom,0px),16px)}
+  }
+  @media (max-width:1023px){
+    html,body{background:#fff;font-size:15px;color:var(--ink)}
+    main{padding:calc(92px + var(--nf-safe-top)) 16px calc(88px + var(--nf-safe-bottom));max-width:720px}
+    main h2{font-size:17px;letter-spacing:-.025em;font-weight:600;margin-bottom:12px}
+    header.top{height:auto;min-height:calc(80px + var(--nf-safe-top));padding:calc(10px + var(--nf-safe-top)) 16px 12px;background:white;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;align-items:center}
+    .mobile-title-group{gap:4px;align-items:center}
+    #titulo-mobile{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.04em}
+    header.top.subpage #titulo-mobile{font-size:23px;letter-spacing:-.025em;white-space:normal}
+    .mobile-header-actions{display:flex;align-items:center;gap:8px;flex:none}
+    .mobile-back:not([hidden]){width:38px;height:44px;display:flex}
+    .mobile-back svg{width:25px;height:25px}
+    .mobile-add:not([hidden]),.mobile-more:not([hidden]){display:flex;justify-content:center;align-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:0}
+    .mobile-add:not([hidden]){background:var(--ink);color:#fff}
+    .mobile-more:not([hidden]){background:var(--soft);color:var(--ink)}
+    .mobile-add svg,.mobile-more svg{width:24px;height:24px;stroke-width:1.8}
+    .mobile-menu:not([hidden]){position:absolute;right:16px;top:calc(var(--nf-safe-top) + 64px);width:min(260px,calc(100vw - 32px));background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:6px;z-index:32;display:block}
+    .mobile-menu button{display:flex;width:100%;align-items:center;gap:12px;padding:12px;min-height:48px;font:inherit;font-size:15px;font-weight:500;text-align:left;border:0;background:white;color:var(--ink);border-radius:10px}
+    .mobile-menu button:active{background:var(--soft)}
+    .mobile-menu svg{width:20px;height:20px;flex:none;stroke:var(--mut);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    nav.bottom{background:white;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line);padding:5px 8px calc(6px + var(--nf-safe-bottom));z-index:25}
+    nav.bottom button{height:56px;min-height:56px;gap:3px;color:#6D6D70;font-size:12px;font-weight:400}
+    nav.bottom button svg{box-sizing:content-box;width:23px;height:23px;margin:0;padding:5px 16px;border-radius:999px;stroke-width:1.7;stroke:currentColor;fill:none}
+    nav.bottom button.ativo{color:var(--ink);font-weight:600}
+    nav.bottom button.ativo svg{background:var(--soft);stroke-width:1.8}
+    .notas-controls{margin:0 0 12px}
+    .notas-search-row,.clientes-controls{gap:10px}
+    .search-field input{height:46px;background:var(--soft);border:0;border-radius:14px;font-size:16px;padding-left:40px}
+    .search-field input::placeholder{color:#74747A}
+    .search-field svg{width:19px;height:19px}
+    .filter-trigger{height:46px;width:46px;background:var(--soft);border:0;border-radius:14px;color:var(--ink)}
+    .filter-trigger svg{width:22px;height:22px;stroke-width:1.8}
+    .filter-indicator:not([hidden]){background:var(--ink)}
+    #aba-notas{position:relative}
+    #aba-notas .abas{background:var(--soft);border:0;border-radius:14px;padding:3px;gap:3px;margin:0 0 14px;display:flex}
+    #aba-notas .abas button{border:0;min-height:36px;padding:8px 5px;border-radius:11px;font-size:14px;font-weight:500;color:#737377;flex:1}
+    #aba-notas .abas button.ativo{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 4px #00000012}
+    #aba-notas .notas-controls{margin-bottom:12px}
+    #aba-notas .acoes-notas{margin:14px 0 2px;min-height:30px;justify-content:space-between}
+    .mobile-list-heading{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}
+    #aba-notas .acoes-notas .contagem{flex:none;margin-left:auto;color:var(--mut);font-size:13px}
+    #aba-notas .acoes-notas .btn{display:none!important}
+    .mobile-section-heading{display:flex;justify-content:space-between;align-items:center;margin:18px 0 3px}
+    .mobile-section-heading h2{margin:0;font-size:16px}
+    .mobile-section-heading span{font-size:13px;color:var(--mut)}
+    .mobile-list-item{display:block;border:0;padding:0}
+    .mobile-list-item:not(:last-child):after{content:"";display:block;height:1px;margin-left:51px;background:var(--line2)}
+    .mobile-row-main{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;column-gap:11px;min-height:74px;padding:12px 0;width:100%;text-align:left}
+    .row-leading{width:40px;height:40px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;align-self:start;margin-top:2px;color:#69696F;flex:none}
+    .row-leading svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .row-copy{min-width:0}
+    .mobile-row-title{font-size:15px;font-weight:500;line-height:1.35;letter-spacing:-.015em}
+    .mobile-row-meta{margin-top:3px;font-size:13px;color:#76767A;line-height:1.4;overflow-wrap:anywhere}
+    .mobile-row-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;margin-top:7px}
+    .mobile-status{font-size:12px;line-height:1.3;color:var(--mut);gap:5px}
+    .mobile-status .dot{height:6px;width:6px}
+    .mobile-value{font-size:14px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+    .row-chevron{width:18px;height:18px;stroke:#B6B6BA;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;align-self:center}
+    .mobile-row-actions{display:none}
+    .metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;margin:0 0 26px}
+    .metrica{padding:12px 8px 4px;border:0;min-width:0}
+    .metrica+.metrica{padding-left:12px}
+    .metrica:nth-child(2){grid-row:1;grid-column:1/-1;padding:2px 0 18px;margin-bottom:7px;border:0;border-bottom:1px solid var(--line)}
+    .metrica:nth-child(3){border-left:1px solid var(--line);padding-left:12px}
+    .metrica:nth-child(4){border-left:1px solid var(--line)}
+    .metrica svg{width:19px;height:19px;stroke:var(--mut);margin-bottom:8px}
+    .metrica:nth-child(2) svg{display:none}
+    .metrica span{min-height:0;font-size:12px;font-weight:500;color:var(--mut);line-height:1.3}
+    .metrica b{font-size:26px;font-weight:600;letter-spacing:-.035em;margin-top:4px}
+    #c-valor{font-size:clamp(26px,8vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.045em;white-space:nowrap;max-width:100%}
+    .metrica:nth-child(2) span{font-size:14px;color:var(--mut)}
+    .grid-inicio{gap:26px}
+    .upload-area{margin-top:24px;padding-top:24px}
+    .upload-area .btn{width:100%;min-height:46px}
+    .rowline .chip{font-weight:500}
+    .side-stack{gap:26px}
+    .settings-index{display:block}
+    #aba-ajustes .secao-ajuste{display:none}
+    #aba-ajustes.settings-detail .settings-index{display:none}
+    #aba-ajustes.settings-detail .secao-ajuste.active-setting{display:block!important;padding:0;border:0;margin:0}
+    #aba-ajustes.settings-detail .secao-ajuste.active-setting>h3{display:none}
+    .settings-label{font-size:13px;font-weight:500;color:var(--mut);padding:4px 0 8px}
+    .settings-group{margin-top:28px}
+    .settings-row{border:0;border-bottom:1px solid var(--line2);background:none;font:inherit;width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:13px 0;min-height:64px;color:var(--ink)}
+    .setting-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--mut);flex:none}
+    .setting-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .setting-text{min-width:0;flex:1}
+    .setting-text strong{display:block;font-size:15px;line-height:1.35;font-weight:500}
+    .setting-text small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--mut)}
+    .settings-brand{color:#909095;font-size:12px;margin-top:28px;text-align:center}
+    .settings-row:active{background:var(--soft)}
+    .secao-ajuste .acoes .btn{min-height:46px}
+    .filter-panel{z-index:65}
+    .filter-backdrop,.modal{background:rgba(0,0,0,.35)}
+    .filter-surface,.modal .caixa{border-radius:20px 20px 0 0;max-height:calc(100dvh - var(--nf-safe-top) - 12px);padding:16px 16px calc(18px + var(--nf-safe-bottom));box-shadow:none}
+    .filter-surface:before,.modal .caixa:before{content:"";display:block;width:36px;height:4px;background:#DEDEE0;border-radius:4px;margin:0 auto 10px}
+    .filter-head{margin-bottom:7px}
+    .filter-head h2,.modal-head h3{font-size:19px;font-weight:600;letter-spacing:-.025em}
+    .filter-surface .toolbar-notas{gap:0;margin:0;grid-template-columns:1fr}.filter-field:has(#ordem-notas){order:-1}
+    .filter-field{display:flex;align-items:center;gap:9px;min-height:52px;padding:0 3px}
+    .filter-field label{margin:0;font-size:15px;color:var(--ink);font-weight:400;flex:none}
+    .filter-field select{flex:1;min-width:0;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23B6B6BA' stroke-width='1.7' viewBox='0 0 24 24'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") no-repeat right 0 center/18px;border:0;border-radius:0;text-align-last:right;padding:0 24px 0 0;color:var(--mut);font-size:15px;min-height:52px}
+    .filter-surface .filtros-2{border-top:1px solid var(--line2);margin:10px 0 14px;padding:12px 0 0}
+    .filter-surface .filtro-data label{font-size:13px;color:var(--mut);font-weight:500}
+    .filter-surface .filtro-data input{font-size:15px;background:var(--soft);border:0;border-radius:12px;padding:0 10px;min-height:44px}
+    .filter-footer{gap:10px;border:0;padding-top:8px}
+    .filter-footer .btn{height:46px;min-height:46px;border-radius:12px}
+    .filter-footer .filter-reset{flex:0 0 84px}
+    .filter-footer .btn:not(.sec){flex:1}
+    .modal-head{margin:0 0 12px;padding:0 0 10px;border:0;top:-16px;background:#fff;min-height:44px}
+    .modal-head .icon-btn{background:none;color:var(--mut)}
+    .modal-head h3{line-height:1.3}
+    .modal .info{padding:12px 0;border-color:var(--line2)}
+    .modal .info .rotulo{font-size:13px;color:var(--mut);font-weight:500}
+    .modal .info .valor{font-size:15px;line-height:1.5}
+    .campo{margin-bottom:18px}
+    .campo label{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 7px}
+    .campo :is(input,select,textarea){border:0;background:var(--soft);color:var(--ink);border-radius:12px;font-size:16px}
+    .campo :is(input:not([type=file]),select){height:46px;min-height:46px;padding:0 12px}
+    .campo textarea{padding:12px}
+    .campo input[readonly],.campo :is(input,select,textarea):disabled{color:var(--mut);background:var(--soft)}
+    .campo.invalido input{outline:1px solid var(--red)}
+    .modal>.caixa>.acoes:last-child{margin:18px -16px calc(-18px - var(--nf-safe-bottom));padding:12px 16px calc(12px + var(--nf-safe-bottom));bottom:calc(-18px - var(--nf-safe-bottom));gap:10px;border-top:1px solid var(--line);background:#fff;z-index:1}
+    .modal>.caixa>.acoes:last-child .btn{min-height:46px;border-radius:12px}
+    .btn,.btn.peq{min-height:44px;border-radius:12px;font-size:14px}
+    .btn.sec{color:var(--ink);background:white;border:1px solid var(--border)}
+    .mobile-client-remove{display:block;background:none;border:0;color:#A92A28;font:inherit;font-size:14px;font-weight:500;min-height:44px;margin-top:12px;cursor:pointer;text-align:left}
+    .vazio{font-size:14px;color:var(--mut);padding:40px 8px}
+  }
+  @media (max-width:359px){#titulo-mobile{font-size:27px}.mobile-header-actions{gap:6px}.mobile-add:not([hidden]),.mobile-more:not([hidden]){width:40px;height:40px}.mobile-row-main{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.row-leading{width:34px;height:34px}.mobile-list-item:not(:last-child):after{margin-left:42px}}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+  @media (max-width:1023px){
+    :root{--nf-safe-top:max(env(safe-area-inset-top,0px),20px);--nf-safe-bottom:max(env(safe-area-inset-bottom,0px),10px)}
+    .campo:has(input) label,.campo:has(select) label,.campo:has(textarea) label{display:flex;align-items:center;gap:6px}
+    .campo:has(:is(#nn-numero,#nt-tipo,#nn-tipo,#nn-pdf,#cli-cnpj)) label:before,
+    .campo:has(:is(#nn-valor,#nt-valor)) label:before,
+    .campo:has(:is(#nn-cliente,#nt-cliente,#cli-nome)) label:before,
+    .campo:has(#cli-email) label:before,.campo:has(#cli-tel) label:before,
+    .campo:has(:is(#nn-obs,#nt-obs,#cli-obs,#tpl-corpo,#tpl-assunto)) label:before{
+      content:"";width:15px;height:15px;flex:none;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain;
+    }
+    .campo:has(:is(#nn-numero,#nt-tipo,#nn-tipo,#nn-pdf,#cli-cnpj)) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E")}
+    .campo:has(:is(#nn-valor,#nt-valor)) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7'/%3E%3C/svg%3E")}
+    .campo:has(:is(#nn-cliente,#nt-cliente,#cli-nome)) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2'/%3E%3C/svg%3E")}
+    .campo:has(#cli-email) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E")}
+    .campo:has(#cli-tel) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='6' y='2' width='12' height='20' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}
+    .campo:has(:is(#nn-obs,#nt-obs,#cli-obs,#tpl-corpo,#tpl-assunto)) label:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 5h16v14H8l-4 3V5zM8 9h8M8 13h6'/%3E%3C/svg%3E")}
+  }
+  @media (max-width:1023px) and (display-mode:standalone){:root{--nf-safe-top:max(env(safe-area-inset-top,0px),24px);--nf-safe-bottom:max(env(safe-area-inset-bottom,0px),16px)}}
+
+
+  /* Ajustes confirmados em capturas do Android. */
+  .modal-body{display:contents}
+  @media (max-width:1023px){
+    @media (display-mode:browser){
+      :root{--nf-safe-top:env(safe-area-inset-top,0px);--nf-safe-bottom:env(safe-area-inset-bottom,0px)}
+    }
+    header.top{min-height:calc(68px + var(--nf-safe-top))}
+    main{padding-top:calc(80px + var(--nf-safe-top));padding-bottom:calc(80px + var(--nf-safe-bottom))}
+    .mobile-menu:not([hidden]){top:calc(58px + var(--nf-safe-top))}
+    .mobile-row-main{padding-block:10px}
+    .settings-group{margin-top:20px}
+    .modal .caixa{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - var(--nf-safe-top) - 12px);min-height:0;padding:0}
+    .modal .caixa:before{display:none}
+    .modal .modal-head{position:relative;top:auto;flex:none;margin:0;padding:26px 16px 10px;min-height:68px;border-bottom:1px solid var(--line2)}
+    .modal .modal-head:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:36px;height:4px;background:#DEDEE0;border-radius:4px}
+    .modal-body{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:14px 16px calc(16px + var(--nf-safe-bottom));scrollbar-width:none}
+    .modal-body::-webkit-scrollbar{display:none}
+    .modal .caixa:has(>.acoes:last-child) .modal-body{padding-bottom:14px}
+    .modal>.caixa>.acoes:last-child{position:relative;bottom:auto;flex:none;margin:0;padding:12px 16px calc(12px + var(--nf-safe-bottom));flex-wrap:nowrap}
+    .modal>.caixa>.acoes:last-child .btn{min-width:0;flex:1 1 0;padding-inline:10px;line-height:1.3;white-space:normal}
+    .modal>.caixa>.acoes:last-child .btn:not(.sec){flex:1.4 1 0}
+    .modal>.caixa>.acoes:last-child .btn.sec:last-child:not(:only-child){order:-1}
+    .modal-body textarea{resize:none}
+    .modal-body .campo{margin-bottom:16px}
+    .modal-body .campo:last-child{margin-bottom:0}
+    .modal-body #nn-pdf-nome{display:inline-block;font-size:13px;overflow-wrap:anywhere}
+    .filter-surface{scrollbar-width:none}
+    .filter-surface::-webkit-scrollbar{display:none}
+  }
+
+
+  /* Importação e instalação agrupadas nos Ajustes. */
+  .import-panel{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;background:var(--soft);border-radius:14px;margin:16px 0}
+  .import-symbol{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:var(--mut);border:1px solid var(--line);border-radius:12px;flex:none}
+  .import-symbol svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .import-copy{flex:1;min-width:0}
+  .import-copy strong{display:block;font-weight:600;font-size:15px}
+  .import-copy small{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin-top:2px}
+  .import-panel .btn{flex:none}
+  .import-instructions{border-top:1px solid var(--line2);padding-top:14px;margin:16px 0}
+  .import-instructions strong{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .import-instructions p{margin-bottom:8px}
+  .import-instructions code{font:inherit;font-size:13px;color:var(--mut);background:var(--soft);padding:8px 10px;border-radius:8px;display:inline-block;overflow-wrap:anywhere}
+  #lista-upload:not(:empty){border-top:1px solid var(--line);margin-top:20px}
+  .install-panel{display:flex;align-items:center;gap:14px;margin:16px 0}
+  .install-panel .import-symbol{background:var(--soft);border:0}
+  #install{width:auto;margin:0}
+  @media (max-width:1023px){
+    .import-panel{padding:14px;gap:12px}
+    .import-panel .btn,#install{width:100%}
+    .import-panel .btn{margin-top:4px}
+    .import-copy strong{font-size:15px}
+    .import-instructions{margin-top:22px}
+  }
+
 </style>
 </head>
 <body>
@@ -287,7 +734,15 @@
 
 <!-- ===== Aplicativo ===== -->
 <div id="app" style="display:none">
-<header class="top"><div class="brand"><div class="marca">R</div><div><b>Retifica A Solução</b><span>Portal de Notas Fiscais</span></div></div><span id="atualizado-topo">Retifica A Solução</span></header>
+<header class="top">
+  <div class="mobile-title-group"><button id="voltar-mobile" class="icon-btn mobile-back" type="button" aria-label="Voltar para Ajustes" hidden onclick="fecharAjusteMobile()"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="titulo-mobile">Início</h1><span id="atualizado-topo" class="mobile-updated">Retifica A Solução</span></div>
+  <div class="mobile-header-actions"><button id="acao-mobile-nova" class="icon-btn mobile-add" type="button" aria-label="Nova nota" hidden onclick="acaoPrimariaMobile()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="acao-mobile-mais" class="icon-btn mobile-more" type="button" aria-label="Mais opções" aria-expanded="false" aria-controls="mobile-menu" hidden onclick="alternarMaisMobile()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.8" fill="currentColor" stroke="none"/></svg></button></div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <button id="mobile-enviar-todas" type="button" onclick="fecharMaisMobile();enviarTodas()"><svg viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-7 20-4-9-9-4z"/></svg><span>Enviar todas as pendentes</span></button>
+    <button type="button" onclick="fecharMaisMobile();exportarCSV()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Exportar lista (CSV)</span></button>
+  </div>
+</header>
 <div class="layout">
   <aside class="sidebar">
     <div class="brand"><div class="marca">R</div><div><b>Retifica A Solução</b><span>Portal de Notas Fiscais</span></div></div>
@@ -315,13 +770,7 @@
         <div>
           <h2>Notas pendentes</h2>
           <div id="proximas"></div>
-          <h2 style="margin-top:32px">Upload de PDF</h2>
-          <p class="obs">Salve o arquivo como “número - cliente - tipo.pdf” (ex.: 335 - TGL - NFS-e.pdf). Dá para escolher vários PDFs de uma vez.</p>
-          <input type="file" id="pdf" accept="application/pdf" multiple class="oculto" onchange="uploadMultiplo()">
-          <button class="btn" onclick="document.getElementById('pdf').click()">Escolher PDF</button>
-          <div id="lista-upload" style="margin-top:10px"></div>
-          <button id="install" class="btn sec" style="display:none" onclick="instalar()">Instalar aplicativo</button>
-          <p class="obs">O envio é controlado pela planilha: uma nota já enviada só é mandada de novo pelo botão Reenviar.</p>
+
         </div>
         <div class="side-stack">
           <div>
@@ -337,48 +786,65 @@
     </section>
 
     <section id="aba-notas" style="display:none">
+      <div class="notas-controls">
+        <div class="notas-search-row">
+          <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="busca-notas" type="search" aria-label="Buscar notas" placeholder="Buscar nota ou cliente" oninput="renderNotas()"></div>
+          <button class="icon-btn filter-trigger" id="btn-filtros-notas" type="button" aria-label="Filtros de notas" aria-expanded="false" aria-controls="filtros-notas" onclick="abrirFiltrosNotas()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="17" r="2" fill="var(--surface)"/></svg><span id="filtros-indicador" class="filter-indicator" hidden></span></button>
+        </div>
+        <div id="filtros-notas" class="filter-panel">
+          <div class="filter-backdrop" onclick="fecharFiltrosNotas()" aria-hidden="true"></div>
+          <div class="filter-surface">
+            <div class="filter-head"><h2>Filtros e ordenação</h2><button class="icon-btn" type="button" aria-label="Fechar filtros" onclick="fecharFiltrosNotas()"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            <div class="toolbar toolbar-notas">
+              <div class="filter-field"><label for="filtro-cli-notas">Cliente</label><select id="filtro-cli-notas" onchange="renderNotas()"><option value="">Todos os clientes</option></select></div>
+              <div class="filter-field"><label for="filtro-tipo-notas">Tipo</label><select id="filtro-tipo-notas" onchange="renderNotas()"><option value="">Todos os tipos</option><option>NFS-e</option><option>NF-e</option></select></div>
+              <div class="filter-field"><label for="ordem-notas">Ordenar</label><select id="ordem-notas" onchange="renderNotas()"><option value="recentes">Mais recentes</option><option value="numero-desc">Número (maior primeiro)</option><option value="numero-asc">Número (menor primeiro)</option><option value="cliente-az">Cliente (A–Z)</option></select></div>
+            </div>
+            <div class="toolbar filtros-2">
+              <div class="filtro-data"><label for="filtro-de">De</label><input id="filtro-de" type="date" onchange="renderNotas()"></div>
+              <div class="filtro-data"><label for="filtro-ate">Até</label><input id="filtro-ate" type="date" onchange="renderNotas()"></div>
+              <button class="btn sec filter-clear-desktop" type="button" onclick="limparFiltrosNotas()">Limpar filtros</button>
+            </div>
+            <div class="filter-footer"><button class="btn sec filter-reset" type="button" onclick="limparFiltrosNotas()">Limpar</button><button class="btn" id="ver-resultados" type="button" onclick="fecharFiltrosNotas()">Ver resultados</button></div>
+          </div>
+        </div>
+      </div>
       <div class="abas">
         <button id="tab-pend" class="ativo" onclick="trocarTabNotas('pendentes')">A Enviar</button>
         <button id="tab-env" onclick="trocarTabNotas('enviadas')">Enviadas</button>
       </div>
-      <div class="toolbar">
-        <input id="busca-notas" type="search" placeholder="Buscar por número da nota ou cliente…" oninput="renderNotas()">
-        <select id="filtro-cli-notas" onchange="renderNotas()"><option value="">Todos os clientes</option></select>
-        <select id="filtro-tipo-notas" onchange="renderNotas()">
-          <option value="">Todos os tipos</option><option>NFS-e</option><option>NF-e</option>
-        </select>
-        <select id="ordem-notas" onchange="renderNotas()">
-          <option value="recentes">Mais recentes</option>
-          <option value="numero-desc">Número (maior primeiro)</option>
-          <option value="numero-asc">Número (menor primeiro)</option>
-          <option value="cliente-az">Cliente (A–Z)</option>
-        </select>
-      </div>
-      <div class="toolbar filtros-2">
-        <div class="filtro-data"><label for="filtro-de">De</label><input id="filtro-de" type="date" onchange="renderNotas()"></div>
-        <div class="filtro-data"><label for="filtro-ate">Até</label><input id="filtro-ate" type="date" onchange="renderNotas()"></div>
-        <button class="btn sec" onclick="limparFiltrosNotas()">Limpar filtros</button>
-        <span class="contagem" id="contagem-notas"></span>
-      </div>
       <div class="acoes acoes-notas">
-        <button class="btn" onclick="abrirNovaNota()">+ Nova nota</button>
-        <button class="btn sec" id="btn-enviar-todas" onclick="enviarTodas()">Enviar todas as pendentes</button>
-        <button class="btn sec" onclick="exportarCSV()">Exportar lista (CSV)</button>
+        <span class="mobile-list-heading">Notas</span><span class="contagem" id="contagem-notas" aria-live="polite"></span>
+        <button class="btn desktop-primary" onclick="abrirNovaNota()">+ Nova nota</button>
+        <button class="btn sec" id="btn-enviar-todas" onclick="enviarTodas()" aria-label="Enviar todas as notas pendentes"><span class="desktop-label">Enviar todas as pendentes</span><span class="mobile-label">Enviar todas</span></button>
+        <button class="btn sec" onclick="exportarCSV()" aria-label="Exportar lista CSV"><span class="desktop-label">Exportar lista (CSV)</span><span class="mobile-label">Exportar CSV</span></button>
       </div>
       <div id="lista-notas"></div>
     </section>
 
     <section id="aba-clientes" style="display:none">
-      <div class="toolbar">
-        <input id="busca-cli" type="search" placeholder="Buscar cliente…" oninput="renderClientes()">
-        <button class="btn" onclick="abrirCliente()">+ Novo cliente</button>
+      <div class="toolbar clientes-controls">
+        <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="busca-cli" type="search" aria-label="Buscar clientes" placeholder="Buscar cliente" oninput="renderClientes()"></div>
+        <button class="btn desktop-primary" onclick="abrirCliente()">+ Novo cliente</button>
       </div>
-      <div id="lista-cli" style="margin-top:12px"></div>
+      <div class="mobile-section-heading"><h2>Clientes cadastrados</h2><span id="contagem-clientes" aria-live="polite"></span></div><div id="lista-cli"></div>
     </section>
 
     <section id="aba-ajustes" style="display:none">
+      <div class="settings-index">
+        <div class="settings-label">Aplicativo</div>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-drive','Google Drive')"><span class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 17V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg></span><span class="setting-text"><strong>Integração com Google Drive</strong><small>Verificar documentos e sincronização</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-importar','Importar PDFs')"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-7m-3 3 3-3 3 3"/></svg></span><span class="setting-text"><strong>Importar PDFs</strong><small>Adicionar uma ou várias notas fiscais</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-email','Modelo de e-mail')"><span class="setting-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="setting-text"><strong>Modelo de e-mail</strong><small>Assunto e mensagem padrão</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-historico','Histórico de envios')"><span class="setting-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="setting-text"><strong>Histórico de envios</strong><small>Consultar envios e reenvios</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile('ajuste-instalar','Instalar aplicativo')"><span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-3-3 3 3 3-3M10 18h4"/></svg></span><span class="setting-text"><strong>Instalar aplicativo</strong><small>Adicionar à tela inicial do dispositivo</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <div class="settings-label settings-group">Segurança</div>
+        <button class="settings-row" type="button" onclick="abrirAjusteMobile(SENHA_DISPONIVEL?'secao-senha':'aviso-senha-v2','Senha de acesso')"><span class="setting-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><span class="setting-text"><strong>Senha de acesso</strong><small>Proteção do aplicativo</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button id="setting-sessao" class="settings-row" type="button" hidden onclick="abrirAjusteMobile('secao-sessao','Sessão')"><span class="setting-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg></span><span class="setting-text"><strong>Sessão</strong><small>Gerenciar acesso</small></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <div class="settings-brand">Retifica A Solução · Notas Fiscais</div>
+      </div>
 
-      <div class="secao-ajuste">
+      <div class="secao-ajuste" id="ajuste-drive">
         <h3>Integração com Google Drive</h3>
         <p>Sincronização e verificação de documentos: confere os PDFs que estão na pasta “A Enviar” do Drive e ainda não foram registrados na planilha.</p>
         <div id="verif-info"></div>
@@ -386,7 +852,20 @@
         <div id="verif-resultado" style="margin-top:10px"></div>
       </div>
 
-      <div class="secao-ajuste">
+      <div class="secao-ajuste" id="ajuste-importar">
+        <h3>Importar PDFs</h3>
+        <p>Adicione uma ou várias notas fiscais de uma vez.</p>
+        <div class="import-panel">
+          <span class="import-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-7m-3 3 3-3 3 3"/></svg></span>
+          <div class="import-copy"><strong>Arquivos PDF</strong><small>Selecione os documentos que deseja importar.</small></div>
+          <input type="file" id="pdf" accept="application/pdf" multiple class="oculto" onchange="uploadMultiplo()">
+          <button class="btn" type="button" onclick="document.getElementById('pdf').click()">Selecionar PDFs</button>
+        </div>
+        <div class="import-instructions"><strong>Como nomear os arquivos</strong><p>Use o formato número - cliente - tipo.pdf.</p><code>335 - TGL - NFS-e.pdf</code></div>
+        <div id="lista-upload" aria-live="polite"></div>
+      </div>
+
+      <div class="secao-ajuste" id="ajuste-email">
         <h3>Modelo de e-mail</h3>
         <p>Assunto, mensagem e variáveis disponíveis. As variáveis são trocadas pelos dados de cada nota no envio. Clique numa variável para inseri-la no texto do e-mail.</p>
         <div class="chips"><button type="button" onclick="inserirVar('{numero}')">{numero}</button><button type="button" onclick="inserirVar('{cliente}')">{cliente}</button><button type="button" onclick="inserirVar('{tipo}')">{tipo}</button><button type="button" onclick="inserirVar('{valor}')">{valor}</button></div>
@@ -395,10 +874,20 @@
         <div class="acoes"><button class="btn" onclick="salvarModeloEmail()">Salvar modelo de e-mail</button></div>
       </div>
 
-      <div class="secao-ajuste">
+      <div class="secao-ajuste" id="ajuste-historico">
         <h3>Histórico de envios</h3>
-        <p>Registros de envios e reenvios, do mais recente ao mais antigo.</p>
+        <p>Registros de envios e reenvios, do mais recente ao mais antigo. Uma nota já enviada só é enviada novamente pelo botão Reenviar.</p>
         <div id="lista-historico"></div>
+      </div>
+
+      <div class="secao-ajuste" id="ajuste-instalar">
+        <h3>Instalar aplicativo</h3>
+        <div class="install-panel">
+          <span class="import-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-3-3 3 3 3-3M10 18h4"/></svg></span>
+          <div class="import-copy"><strong>Notas Fiscais</strong><small>Abra o aplicativo direto pela tela inicial do dispositivo.</small></div>
+        </div>
+        <p id="install-info">Se a instalação não aparecer automaticamente, abra o menu do navegador e procure por “Instalar aplicativo” ou “Adicionar à tela inicial”.</p>
+        <div class="acoes"><button id="install" class="btn" style="display:none" type="button" onclick="instalar()">Instalar aplicativo</button></div>
       </div>
 
       <div class="secao-ajuste" id="aviso-senha-v2">
@@ -423,13 +912,13 @@
     </section>
   </main>
 </div>
-<nav class="bottom">
-  <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
-  <button data-aba="notas" onclick="mostrar('notas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Notas Fiscais</button>
-  <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Clientes</button>
-  <button data-aba="ajustes" onclick="mostrar('ajustes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</button>
+<nav class="bottom" aria-label="Navegação principal">
+  <button data-aba="inicio" class="ativo" onclick="mostrar('inicio',this)"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+  <button data-aba="notas" onclick="mostrar('notas',this)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><span>Notas Fiscais</span></button>
+  <button data-aba="clientes" onclick="mostrar('clientes',this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3.2 3.2 0 0 1 0 6.4M21 20v-2a5 5 0 0 0-3.5-4.8"/></svg><span>Clientes</span></button>
+  <button data-aba="ajustes" onclick="mostrar('ajustes',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></button>
 </nav>
-<div id="modal" class="modal"><div class="caixa" id="modal-caixa"></div></div>
+<div id="modal" class="modal"><div class="caixa" id="modal-caixa" role="dialog" aria-modal="true" aria-label="Detalhes e ações"></div></div>
 <script>
 /* SHA-256 em JavaScript puro (a senha nunca sai do aparelho em texto claro:
    só o hash vai para a API). Suporta acentos (codifica em UTF-8 antes). */
@@ -525,10 +1014,17 @@ function dedupHistorico(h){
 var SENHA_DISPONIVEL=false; /* true só quando a API confirma hasSenha (v3 implantada) */
 var ABA='inicio', ABA_NOTAS='pendentes', NOTA_EDITANDO=null, CLIENTE_MODO=null;
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; var b=document.getElementById('install'); if(b) b.style.display='block'; });
+function atualizarInstalacao(disponivel,instalado){
+  var b=document.getElementById('install'),info=document.getElementById('install-info');
+  if(b) b.style.display=disponivel&&!instalado?'block':'none';
+  if(info) info.textContent=instalado?'Você já está usando o aplicativo instalado.':disponivel?'Toque no botão abaixo para instalar no seu dispositivo.':'Se a instalação não aparecer automaticamente, abra o menu do navegador e procure por “Instalar aplicativo” ou “Adicionar à tela inicial”.';
+}
+if(window.matchMedia('(display-mode:standalone)').matches||navigator.standalone===true) atualizarInstalacao(false,true);
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; atualizarInstalacao(true,false); });
+window.addEventListener('appinstalled',function(){deferredPrompt=null;atualizarInstalacao(false,true);});
 window.addEventListener('offline', function(){ estado('erro','Sem internet. Verifique a conexão e toque em Tentar novamente.',true); });
 window.addEventListener('online', function(){ if(DADOS) carregar(); else boot(); });
-function instalar(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; document.getElementById('install').style.display='none'; } }
+function instalar(){ if(deferredPrompt){ var prompt=deferredPrompt; deferredPrompt=null; prompt.prompt(); atualizarInstalacao(false,false); if(prompt.userChoice) prompt.userChoice.then(function(r){if(r.outcome==='accepted') atualizarInstalacao(false,true);}); } }
 
 /* ---------- API (o hash da senha acompanha cada chamada, depois do login) ---------- */
 function apiGet(q){
@@ -637,18 +1133,72 @@ function carregar(){
   });
 }
 function mostrar(aba,btn){
+  fecharMaisMobile(); fecharAjusteMobile(false);
   ABA=aba;
   ['inicio','notas','clientes','ajustes'].forEach(function(a){document.getElementById('aba-'+a).style.display=a===aba?'block':'none';});
-  document.querySelectorAll('[data-aba]').forEach(function(b){ b.classList.toggle('ativo', b.getAttribute('data-aba')===aba); });
+  document.querySelectorAll('[data-aba]').forEach(function(b){ var ativo=b.getAttribute('data-aba')===aba; b.classList.toggle('ativo',ativo); if(ativo) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   var titulos={inicio:'Início',notas:'Notas Fiscais',clientes:'Clientes',ajustes:'Ajustes'};
   var t=document.getElementById('titulo-pagina'); if(t) t.textContent=titulos[aba]||'Notas Fiscais';
+  var tm=document.getElementById('titulo-mobile'); if(tm) tm.textContent=titulos[aba]||'Notas Fiscais';
+  var acao=document.getElementById('acao-mobile-nova'); if(acao){ acao.hidden=aba!=='notas'&&aba!=='clientes'; acao.setAttribute('aria-label',aba==='clientes'?'Novo cliente':'Nova nota'); }
+  document.getElementById('acao-mobile-mais').hidden=aba!=='notas';
+  if(aba!=='notas') fecharFiltrosNotas(false);
   window.scrollTo(0,0);
+}
+function acaoPrimariaMobile(){ if(ABA==='notas') abrirNovaNota(); else if(ABA==='clientes'&&DADOS) abrirCliente(); }
+function alternarMaisMobile(){
+  var menu=document.getElementById('mobile-menu'), btn=document.getElementById('acao-mobile-mais');
+  var aberto=menu.hidden; menu.hidden=!aberto;btn.setAttribute('aria-expanded',aberto?'true':'false');
+}
+function fecharMaisMobile(){
+  var menu=document.getElementById('mobile-menu'), btn=document.getElementById('acao-mobile-mais');
+  if(menu) menu.hidden=true; if(btn) btn.setAttribute('aria-expanded','false');
+}
+function abrirAjusteMobile(id,titulo){
+  if(!DADOS) return;
+  var sec=document.getElementById('aba-ajustes'), alvo=document.getElementById(id);
+  if(!alvo) return;
+  sec.querySelectorAll('.secao-ajuste').forEach(function(s){s.classList.remove('active-setting');});
+  sec.classList.add('settings-detail'); alvo.classList.add('active-setting');
+  document.getElementById('titulo-mobile').textContent=titulo;
+  document.getElementById('voltar-mobile').hidden=false;
+  document.querySelector('header.top').classList.add('subpage');
+  window.scrollTo(0,0);
+}
+function fecharAjusteMobile(restaurarTitulo){
+  var sec=document.getElementById('aba-ajustes');
+  if(sec){sec.classList.remove('settings-detail');sec.querySelectorAll('.secao-ajuste').forEach(function(s){s.classList.remove('active-setting');});}
+  document.getElementById('voltar-mobile').hidden=true;
+  document.querySelector('header.top').classList.remove('subpage');
+  if(restaurarTitulo!==false&&ABA==='ajustes'){ document.getElementById('titulo-mobile').textContent='Ajustes';window.scrollTo(0,0); }
+}
+function abrirFiltrosNotas(){
+  if(ABA!=='notas') return;
+  var painel=document.getElementById('filtros-notas'), btn=document.getElementById('btn-filtros-notas');
+  painel.classList.add('aberto'); painel.setAttribute('role','dialog'); painel.setAttribute('aria-modal','true'); painel.setAttribute('aria-label','Filtros e ordenação'); btn.setAttribute('aria-expanded','true');
+  document.body.classList.add('filter-aberto');
+  var fecharBtn=painel.querySelector('.filter-head button'); if(fecharBtn) fecharBtn.focus();
+}
+function fecharFiltrosNotas(restaurarFoco){
+  var painel=document.getElementById('filtros-notas'), btn=document.getElementById('btn-filtros-notas');
+  if(!painel||!btn) return;
+  var aberto=painel.classList.contains('aberto');
+  painel.classList.remove('aberto'); painel.removeAttribute('role'); painel.removeAttribute('aria-modal'); painel.removeAttribute('aria-label');
+  btn.setAttribute('aria-expanded','false'); document.body.classList.remove('filter-aberto');
+  if(aberto&&restaurarFoco!==false) btn.focus();
+}
+function atualizarIndicadorFiltros(){
+  var indicador=document.getElementById('filtros-indicador');
+  var total=['filtro-cli-notas','filtro-tipo-notas','filtro-de','filtro-ate'].filter(function(id){return !!document.getElementById(id).value;}).length;
+  if(document.getElementById('ordem-notas').value!=='recentes') total++;
+  indicador.hidden=total===0; indicador.textContent=total||'';
 }
 function trocarTabNotas(tab){
   ABA_NOTAS=tab;
   document.getElementById('tab-pend').classList.toggle('ativo',tab==='pendentes');
   document.getElementById('tab-env').classList.toggle('ativo',tab==='enviadas');
   document.getElementById('btn-enviar-todas').style.display=tab==='pendentes'?'':'none';
+  document.getElementById('mobile-enviar-todas').hidden=tab!=='pendentes';
   renderNotas();
 }
 
@@ -708,15 +1258,18 @@ function renderNotas(){
   var arr=ABA_NOTAS==='pendentes'?DADOS.pendentes:DADOS.enviadas;
   arr=ordenarNotas(filtrarNotas(arr));
   var el=document.getElementById('lista-notas');
+  atualizarIndicadorFiltros();
   var cont=document.getElementById('contagem-notas');
   if(cont) cont.textContent=arr.length+(arr.length===1?' nota':' notas');
+  document.getElementById('ver-resultados').textContent='Ver resultados ('+arr.length+')';
   if(!arr.length){
     var vazio=ABA_NOTAS==='pendentes'
       ?'<div class="vazio">Nenhuma nota pendente aqui.<br>Use o botão “+ Nova nota” acima ou faça upload de um PDF na tela Início.<br><button class="btn" onclick="abrirNovaNota()">Cadastrar nota</button></div>'
       :'<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" style="width:44px;height:44px;margin:0 auto 10px;display:block"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Nenhuma nota enviada ainda.<br>As notas enviadas aparecem aqui com data e e-mail.<br><button class="btn" onclick="trocarTabNotas(\'pendentes\')">Ver notas a enviar</button></div>';
     el.innerHTML=vazio; return;
   }
-  var html='<table><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th class="valor-col">Valor</th><th>Emissão</th><th></th></tr>';
+  var mobile='<div class="mobile-list" aria-label="Lista de notas fiscais">';
+  var html='<table><thead><tr><th>Número</th><th>Cliente</th><th>Tipo</th><th>Status</th><th class="valor-col">Valor</th><th>Emissão</th><th></th></tr></thead><tbody>';
   arr.forEach(function(n){
     var enviada=n.status==='Enviada';
     var v=valorNota(n), em=emissaoNota(n);
@@ -725,17 +1278,22 @@ function renderNotas(){
       :'<button class="icon-btn" data-tip="Enviar nota" aria-label="Enviar nota" onclick="event.stopPropagation();previarEnvio(\''+n.numero+'\',false)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>';
     var olho='<button class="icon-btn" data-tip="Visualizar nota" aria-label="Visualizar nota" onclick="event.stopPropagation();detalhe(\''+n.numero+'\')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>';
     html+='<tr class="linha" onclick="detalhe(\''+n.numero+'\')"><td class="n">'+esc(n.numero)+'</td><td><span class="nome-2linhas">'+esc(n.cliente)+'</span></td><td>'+esc(n.tipo)+'</td><td><span class="etiqueta'+(enviada?' enviada':' pendente')+'"><span class="dot"></span>'+esc(n.status)+'</span></td><td class="valor-col">'+(v!=null?'R$ '+esc(fmtValor(v)):'')+'</td><td>'+esc(em)+'</td><td class="acoes-cell">'+olho+icone+'</td></tr>';
+    mobile+=notaMobileLinha(n,false);
   });
-  el.innerHTML=html+'</table>';
+  el.innerHTML='<div class="desktop-list">'+html+'</tbody></table></div>'+mobile+'</div>';
+}
+function notaMobileLinha(n,resumo){
+  var v=valorNota(n), em=emissaoNota(n), enviada=n.status==='Enviada';
+  return '<div class="mobile-list-item"><button type="button" class="mobile-row-main" onclick="detalhe(\''+n.numero+'\')"><span class="row-leading" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="row-copy"><span class="mobile-row-title">'+esc(n.cliente)+'</span><span class="mobile-row-meta">'+esc(n.tipo)+' nº '+esc(n.numero)+(em?' · '+esc(em):'')+'</span><span class="mobile-row-foot">'+(resumo?'':'<span class="mobile-status'+(enviada?' enviada':'')+'"><span class="dot"></span>'+esc(n.status)+'</span>')+(v!=null?'<span class="mobile-value">R$ '+esc(fmtValor(v))+'</span>':'')+'</span></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>';
 }
 function renderInicio(){
   if(!DADOS) return;
   var prox=document.getElementById('proximas');
   var lista=ordenarNotas(DADOS.pendentes.slice()).slice(0,5);
-  prox.innerHTML=lista.length?lista.map(function(n){
+  prox.innerHTML=lista.length?'<div class="desktop-home-list">'+lista.map(function(n){
     var v=valorNota(n);
     return '<div class="rowline" onclick="detalhe(\''+n.numero+'\')"><span class="chip">'+esc(n.numero)+'</span><div class="quem"><b>'+esc(n.cliente)+'</b><span>'+esc(n.tipo)+' · '+esc(emissaoNota(n))+'</span></div>'+(v!=null?'<span class="valor">R$ '+esc(fmtValor(v))+'</span>':'')+'</div>';
-  }).join(''):'<p class="obs">Nenhuma nota pendente.</p>';
+  }).join('')+'</div><div class="mobile-list">'+lista.map(function(n){return notaMobileLinha(n,true);}).join('')+'</div>':'<p class="obs">Nenhuma nota pendente.</p>';
   var semEmail=DADOS.pendentes.filter(function(n){
     var c=null; DADOS.clientes.forEach(function(x){ if(x.nome===n.cliente) c=x; });
     return !(c&&c.email);
@@ -803,7 +1361,6 @@ function renderDetalheNota(n,editando){
       (enviada
         ?'<button class="btn" onclick="previarEnvio(\''+n.numero+'\',true)">Reenviar esta nota</button>'
         :'<button class="btn" onclick="previarEnvio(\''+n.numero+'\',false)">Enviar por e-mail</button>')+
-      '<button class="btn sec" onclick="fechar()">Fechar</button>'+
       '</div>';
   } else {
     var opts=DADOS.clientes.map(function(c){ return '<option'+(c.nome===n.cliente?' selected':'')+'>'+esc(c.nome)+'</option>'; }).join('');
@@ -818,6 +1375,7 @@ function renderDetalheNota(n,editando){
       '<button class="btn sec" onclick="renderDetalheNota(acharNota(\''+n.numero+'\'),false)">Cancelar</button></div>';
   }
   document.getElementById('modal-caixa').innerHTML=corpo;
+  prepararEstruturaModal();
 }
 function salvarNota(numero){
   var nota={numero:numero,tipo:document.getElementById('nt-tipo').value,cliente:document.getElementById('nt-cliente').value,valor:document.getElementById('nt-valor').value.replace('.','').replace(',','.'),obs:document.getElementById('nt-obs').value};
@@ -829,7 +1387,21 @@ function salvarNota(numero){
     msg('Erro: '+e.message,true);
   });
 }
-function mostrarModal(){document.getElementById('modal').style.display='flex';document.body.classList.add('modal-aberto');}
+function prepararEstruturaModal(){
+  var caixa=document.getElementById('modal-caixa');
+  if(caixa.querySelector(':scope > .modal-body')) return;
+  var cab=caixa.querySelector(':scope > .modal-head');
+  var ultimo=caixa.lastElementChild;
+  var rodape=ultimo && ultimo.classList.contains('acoes') ? ultimo : null;
+  if(!cab) return;
+  var corpo=document.createElement('div'); corpo.className='modal-body';
+  Array.from(caixa.childNodes).forEach(function(node){
+    if(node!==cab && node!==rodape) corpo.appendChild(node);
+  });
+  caixa.insertBefore(corpo,rodape);
+  caixa.scrollTop=0; corpo.scrollTop=0;
+}
+function mostrarModal(){prepararEstruturaModal();document.getElementById('modal').style.display='flex';document.body.classList.add('modal-aberto');}
 function fechar(){document.getElementById('modal').style.display='none';document.body.classList.remove('modal-aberto');}
 function verPdf(numero){
   msg('Abrindo PDF…');
@@ -1043,15 +1615,19 @@ function renderClientes(){
     return (c.nome+' '+(c.email||'')+' '+(c.cnpj||'')+' '+(c.telefone||'')).toLowerCase().indexOf(busca)>=0;
   });
   var el=document.getElementById('lista-cli');
+  document.getElementById('contagem-clientes').textContent=lista.length;
   if(!lista.length){
     el.innerHTML='<div class="vazio">Nenhum cliente encontrado.<br><button class="btn" onclick="abrirCliente()">Cadastrar cliente</button></div>';
     return;
   }
-  var html='<table><tr><th>Cliente</th><th>CNPJ / CPF</th><th>E-mail</th><th>Telefone</th><th></th></tr>';
+  var mobile='<div class="mobile-list" aria-label="Lista de clientes">';
+  var html='<table><thead><tr><th>Cliente</th><th>CNPJ / CPF</th><th>E-mail</th><th>Telefone</th><th></th></tr></thead><tbody>';
   lista.forEach(function(c){
-    html+='<tr class="linha" onclick="abrirCliente('+c.row+')"><td class="n nome-2linhas">'+esc(c.nome)+'</td><td>'+esc(c.cnpj||'—')+'</td><td>'+(c.email?esc(c.email):'<span class="c">Não cadastrado</span>')+'</td><td>'+esc(c.telefone||'—')+'</td><td class="acoes-cell"><button class="icon-btn" data-tip="Editar cliente" aria-label="Editar cliente" onclick="event.stopPropagation();abrirCliente('+c.row+')"><svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button><button class="icon-btn perigo" data-tip="Excluir cliente" aria-label="Excluir cliente" onclick="event.stopPropagation();excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>';
+    var acoes='<button class="icon-btn" data-tip="Editar cliente" aria-label="Editar cliente" onclick="event.stopPropagation();abrirCliente('+c.row+')"><svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button><button class="icon-btn perigo" data-tip="Excluir cliente" aria-label="Excluir cliente" onclick="event.stopPropagation();excluirCliente('+c.row+',\''+esc(c.nome).replace(/\'/g,"\\'")+'\')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+    html+='<tr class="linha" onclick="abrirCliente('+c.row+')"><td class="n"><span class="nome-2linhas">'+esc(c.nome)+'</span></td><td>'+esc(c.cnpj||'—')+'</td><td>'+(c.email?esc(c.email):'<span class="c">Não cadastrado</span>')+'</td><td>'+esc(c.telefone||'—')+'</td><td class="acoes-cell">'+acoes+'</td></tr>';
+    mobile+='<div class="mobile-list-item"><button type="button" class="mobile-row-main" onclick="abrirCliente('+c.row+')"><span class="row-leading" aria-hidden="true">'+esc((c.nome||'').trim().split(/\s+/).slice(0,2).map(function(p){return p[0]||'';}).join('').toUpperCase()||'C')+'</span><span class="row-copy"><span class="mobile-row-title">'+esc(c.nome)+'</span><span class="mobile-row-meta">'+esc(c.cnpj||'Documento não cadastrado')+'</span><span class="mobile-row-meta">'+(c.email?esc(c.email):'E-mail não cadastrado')+'</span></span><svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>';
   });
-  el.innerHTML=html+'</table>';
+  el.innerHTML='<div class="desktop-list">'+html+'</tbody></table></div>'+mobile+'</div>';
 }
 function abrirCliente(row){
   var c=null;
@@ -1072,7 +1648,7 @@ function renderClienteModal(c,editando){
       '<div class="info"><span class="rotulo">E-mail</span><span class="valor">'+(c.email?esc(c.email):'<span class="mut">Não cadastrado</span>')+'</span></div>'+
       '<div class="info"><span class="rotulo">Telefone</span><span class="valor">'+esc(c.telefone||'—')+'</span></div>'+
       (c.obs?'<div class="info"><span class="rotulo">Observações</span><span class="valor">'+esc(c.obs)+'</span></div>':'')+
-      '<div class="acoes"><button class="btn sec" onclick="fechar()">Fechar</button></div>';
+      '<button type="button" class="mobile-client-remove" onclick="excluirClienteDoDetalhe('+c.row+')">Excluir cliente</button>';
   } else {
     var titulo=c?('Editar cliente — '+c.nome):'Novo cliente';
     corpo='<div class="modal-head"><h3>'+esc(titulo)+'</h3><div class="head-acoes">'+
@@ -1086,6 +1662,7 @@ function renderClienteModal(c,editando){
       '<div class="acoes"><button class="btn" onclick="salvarCliente()">Salvar cliente</button><button class="btn sec" onclick="'+(c?'renderClienteModal(acharCliente('+c.row+'),false)':'fechar()')+'">Cancelar</button></div>';
   }
   document.getElementById('modal-caixa').innerHTML=corpo;
+  prepararEstruturaModal();
 }
 function acharCliente(row){
   var c=null; DADOS.clientes.forEach(function(x){if(x.row===row)c=x;}); return c;
@@ -1102,10 +1679,11 @@ function salvarCliente(){
     msg('Erro: '+e.message,true);
   });
 }
+function excluirClienteDoDetalhe(row){ var c=acharCliente(row); if(c) excluirCliente(row,c.nome); }
 function excluirCliente(row,nome){
   if(!confirm('Excluir o cliente "'+nome+'"? Esta ação não pode ser desfeita.'))return;
   msg('Excluindo cliente…');
-  apiPost({action:'deleteClient',row:row}).then(function(){ msg('Cliente excluído.'); carregar(); }).catch(function(e){
+  apiPost({action:'deleteClient',row:row}).then(function(){ msg('Cliente excluído.'); fechar(); carregar(); }).catch(function(e){
     if(erroAuth(e)){ sair(); return; }
     msg('Erro: '+e.message,true);
   });
@@ -1118,6 +1696,7 @@ function renderAjustes(){
      Sem a v3, fica o aviso de que o acesso continua aberto. */
   document.getElementById('secao-senha').style.display=SENHA_DISPONIVEL?'':'none';
   document.getElementById('secao-sessao').style.display=SENHA_DISPONIVEL?'':'none';
+  document.getElementById('setting-sessao').hidden=!SENHA_DISPONIVEL;
   document.getElementById('aviso-senha-v2').style.display=SENHA_DISPONIVEL?'none':'';
   var tpl=DADOS.emailTemplate||{};
   document.getElementById('tpl-assunto').value=tpl.assunto||'';
@@ -1245,7 +1824,10 @@ function msg(t,err){
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 document.getElementById('modal').addEventListener('click', function(e){ if(e.target===this) fechar(); });
-document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var m=document.getElementById('modal'); if(m && m.style.display==='flex') fechar(); } });
+document.querySelectorAll('[data-aba="inicio"]').forEach(function(b){b.setAttribute('aria-current','page');});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var m=document.getElementById('modal'); if(m && m.style.display==='flex') fechar(); else if(!document.getElementById('mobile-menu').hidden) fecharMaisMobile(); else if(document.getElementById('filtros-notas').classList.contains('aberto')) fecharFiltrosNotas(); else if(ABA==='ajustes') fecharAjusteMobile(); } });
+document.addEventListener('click',function(e){var m=document.getElementById('mobile-menu'),b=document.getElementById('acao-mobile-mais');if(m&&!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))fecharMaisMobile();});
+window.addEventListener('resize',function(){if(window.innerWidth>=1024){fecharFiltrosNotas(false);fecharMaisMobile();fecharAjusteMobile(false);}else if(ABA==='ajustes'&&!document.getElementById('aba-ajustes').classList.contains('settings-detail'))document.getElementById('titulo-mobile').textContent='Ajustes';});
 document.addEventListener('scroll', function(){ var a=document.activeElement; if(a && a.classList && a.classList.contains('icon-btn')) a.blur(); }, true);
 boot();
 </script>
